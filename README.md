@@ -43,7 +43,11 @@ The enquiry form builds a WhatsApp message by default. To send email instead, ho
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages. The custom domain comes from `public/CNAME`. In the repository's Settings → Pages, the source must be "GitHub Actions".
+```bash
+npm run deploy
+```
+
+This builds the site, pushes the source to the `source` branch, and commits the built files to `main`, which GitHub Pages serves directly (Settings → Pages: "Deploy from a branch", `main`, root). The custom domain comes from `public/CNAME`. Always edit on `source`; `main` only holds build output.
 
 ## Docs
 
