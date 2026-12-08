@@ -18,8 +18,6 @@ const c = site.contact;
           <dl>
             <div><dt class="label">Phone</dt><dd><a href={c.phoneHref} data-track="phone_click">{c.phoneDisplay}</a></dd></div>
             <div><dt class="label">WhatsApp</dt><dd><a href={c.whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">{site.cta.whatsapp}</a></dd></div>
-            <div><dt class="label">Email</dt><dd><Ph value={c.email} /></dd></div>
-            <div><dt class="label">Hours</dt><dd><Ph value={c.hours} /></dd></div>
           </dl>
           <div class="showrooms">
             {c.showrooms.map((r) => (
