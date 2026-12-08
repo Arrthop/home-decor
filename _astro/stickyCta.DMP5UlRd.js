@@ -1,0 +1,1 @@
+function i(c){const t=document.querySelector("[data-cta-sentinel]"),n=document.querySelector(".site-footer");if(!t)return;let s=!1,o=!1;const r=()=>c.classList.toggle("is-on",s&&!o);new IntersectionObserver(([e])=>{s=!e.isIntersecting&&e.boundingClientRect.top<0,r()}).observe(t),n&&new IntersectionObserver(([e])=>{o=e.isIntersecting,r()}).observe(n)}export{i as default};
