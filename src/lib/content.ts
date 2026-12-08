@@ -24,6 +24,7 @@ export interface Category {
   texture: string;
   photo: string | null;
   photoSize?: number[];
+  focus?: number[];
   line: string;
   story: string;
   uses: string[];

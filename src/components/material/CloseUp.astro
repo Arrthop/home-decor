@@ -1,0 +1,20 @@
+---
+/** Close-up: scrolling walks the camera in towards the surface. */
+import type { Category } from '../../lib/content';
+interface Props { c: Category }
+const { c } = Astro.props;
+const base = c.photo!.replace('-1600.webp', '');
+---
+<section class="room room--stone closeup" data-closeup aria-labelledby="closeup-title">
+  <div class="wrap closeup__grid">
+    <div class="closeup__copy">
+      <p class="label label--brass">Up close</p>
+      <h2 id="closeup-title" class="t-3" data-reveal="lines">Close enough to <em>touch</em>.</h2>
+      <p class="lede">Keep scrolling and walk towards the surface: the grain, the weave, the edge of each board or fold.</p>
+    </div>
+    <div class="closeup__frame">
+      <img data-closeup-img src={`${base}-1600.webp`} alt={`${c.name}, detail`} width={c.photoSize?.[0] ?? 1600} height={c.photoSize?.[1] ?? 1067} loading="lazy" decoding="async" style={`--fx:${c.focus?.[0] ?? 50}%;--fy:${c.focus?.[1] ?? 60}%`} />
+      <span class="closeup__zoom label" data-closeup-zoom aria-hidden="true">1.0x</span>
+    </div>
+  </div>
+</section>

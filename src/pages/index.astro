@@ -7,7 +7,8 @@ import Atlas from '../components/Atlas.astro';
 import RoomAssembly from '../components/RoomAssembly.astro';
 import Process from '../components/Process.astro';
 import ClosingCta from '../components/ClosingCta.astro';
-import { site, emphasise } from '../lib/content';
+import { site, categories, groups, categoryBySlug, emphasise } from '../lib/content';
+const focus = ['wooden-flooring', 'curtains-and-sheers', 'wooden-louvers', 'brick-cladding'].map((s) => categoryBySlug(s)!);
 ---
 <Base
   title={`${site.name}, the material library`}
@@ -37,20 +38,24 @@ import { site, emphasise } from '../lib/content';
 
   <RoomAssembly />
 
-  <section class="room room--gallery section" aria-labelledby="brick-title">
-    <div class="wrap editorial">
-      <div class="ed-a" style="display:grid;gap:1.4rem">
-        <p class="label"><span style="color:var(--clay)">New</span> in the library</p>
-        <h2 id="brick-title" class="t-4" data-reveal="lines">Brick <em>Cladding</em>, at four millimetres.</h2>
-        <p class="lede">The face of a real brick, 230 x 60 mm, in sixteen shades across the Plain and Rusty series.</p>
-        <div class="cta-row">
-          <Cta href="/collections/brick-cladding/">Explore the collection</Cta>
-          <Cta href="/contact/?material=brick-cladding&intent=samples#enquiry">{site.cta.samples}</Cta>
-        </div>
+  <section class="room room--stone section" aria-labelledby="focus-title">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:var(--space-m)">
+        <p class="label label--brass">In focus</p>
+        <h2 id="focus-title" class="t-4" data-reveal="lines">One from every <em>room</em> of the library.</h2>
       </div>
-      <div class="ed-b">
-        <Plate base="/assets/plates/plate-rusty-facade-windows-1600" alt="Brick facade with two arched stone window surrounds" caption="<b>Plate 17</b>, Brick Cladding, Rusty series" meta="New" ratio="4 / 3" width={1600} height={867} />
-      </div>
+      <ul class="focus">
+        {focus.map((c, i) => (
+          <li class={`focus__item focus__item--${i}`} data-reveal="fade">
+            <a href={`/collections/${c.slug}/`} data-expand data-cursor="View">
+              <span class="focus__img"><img src={c.group === 'brick' ? '/assets/plates/plate-rusty-facade-windows-1600.webp' : `${c.texture}.webp`} alt={`${c.name}`} width="960" height="1280" loading="lazy" decoding="async" /></span>
+              <span class="label">{groups[c.group]}</span>
+              <span class="focus__name serif">{c.name}</span>
+              <span class="focus__line muted">{c.line}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

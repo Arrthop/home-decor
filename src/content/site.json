@@ -30,11 +30,6 @@
       "texture": "/assets/photos/wooden-flooring-sm.webp"
     },
     {
-      "label": "Brick Cladding",
-      "href": "/collections/brick-cladding/",
-      "texture": "/assets/bricks/brick-rusty-cbk-21.webp"
-    },
-    {
       "label": "About",
       "href": "/about/",
       "texture": "/assets/photos/upholstery-fabric-sm.webp"

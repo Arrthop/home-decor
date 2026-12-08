@@ -1,0 +1,42 @@
+---
+/** Light lab: the same material in morning, midday, evening and lamp light. */
+import type { Category } from '../../lib/content';
+interface Props { c: Category }
+const { c } = Astro.props;
+const base = c.photo!.replace('-1600.webp', '');
+const moods = [
+  ['morning', 'Morning', 'Cool, low light from the east. Grain and weave read softly.'],
+  ['midday', 'Midday', 'Flat, even daylight. The truest read of colour.'],
+  ['evening', 'Evening', 'Warm light low across the surface. Texture comes forward.'],
+  ['lamp', 'Lamp-lit', 'A single warm source at night. Depth and shadow.'],
+];
+---
+<section class="room room--gallery section" data-light-lab aria-labelledby="light-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label label--brass">Light lab</p>
+      <h2 id="light-title" class="t-3" data-reveal="lines">See it in <em>your</em> light.</h2>
+      <p class="lede muted">Every surface changes through the day. Choose a light, then move across the photograph to rake it over the {c.name.toLowerCase()}.</p>
+    </div>
+    <div class="llab">
+      <div class="llab__stage" data-llab-stage data-mood="midday" data-cursor="Light">
+        <picture>
+          <source srcset={`${base}-800.avif 800w, ${base}-1600.avif 1600w`} sizes="(min-width: 1000px) 62vw, 100vw" type="image/avif" />
+          <img src={`${base}-1600.webp`} alt={`${c.name}, shown under changing light`} width={c.photoSize?.[0] ?? 1600} height={c.photoSize?.[1] ?? 1067} loading="lazy" decoding="async" />
+        </picture>
+        <div class="llab__tone" aria-hidden="true"></div>
+        <div class="llab__rake" aria-hidden="true"></div>
+        <p class="llab__readout" data-llab-readout>Midday</p>
+      </div>
+      <div class="llab__panel">
+        <ul class="llab__moods" role="group" aria-label="Light">
+          {moods.map(([v, l, d]) => (
+            <li><button type="button" class="llab__mood" data-mood={v} aria-pressed={v === 'midday' ? 'true' : 'false'}><span class="serif">{l}</span><span class="muted">{d}</span></button></li>
+          ))}
+        </ul>
+        <p class="caption">A guide to how light changes the material, not a colour match. Order a sample to see it in your own room.</p>
+        <div class="cta-row"><a class="cta cta--solid" href={`/contact/?material=${c.slug}&intent=samples#enquiry`}>Order samples<span class="cta__arrow" aria-hidden="true"></span></a></div>
+      </div>
+    </div>
+  </div>
+</section>

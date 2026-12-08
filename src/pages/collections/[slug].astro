@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Plate from '../../components/Plate.astro';
+import MatHero from '../../components/material/MatHero.astro';
+import LightLab from '../../components/material/LightLab.astro';
+import CloseUp from '../../components/material/CloseUp.astro';
 import Cta from '../../components/Cta.astro';
-import Ph from '../../components/Ph.astro';
 import StickyCta from '../../components/StickyCta.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
 import { categories, groups, categoryBySlug, site, plateNo, type Category } from '../../lib/content';
@@ -13,27 +14,15 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: Category };
 const index = categories.findIndex((x) => x.slug === c.slug);
 const related = c.related.map(categoryBySlug).filter(Boolean) as Category[];
-const light = 180 + c.light;
 ---
 <Base
   title={c.name}
   og={c.slug}
   description={`${c.name} from Home Decor. ${c.line} For ${c.uses.join(', ').toLowerCase()}. Order samples or request a quote.`}
   crumbs={[{ name: 'Collections', href: '/collections/' }, { name: c.name, href: `/collections/${c.slug}/` }]}
-  preloadImages={[{ href: `${c.texture}.avif`, type: 'image/avif' }]}
+  preloadImages={[{ href: c.photo!.replace('.webp', '.avif'), type: 'image/avif', media: '(min-aspect-ratio: 1/1)' }, { href: `${c.texture}.avif`, type: 'image/avif', media: '(max-aspect-ratio: 1/1)' }]}
 >
-  <header class="mat-hero" style={`--tint:${c.tint};--light:${light}deg`}>
-    <picture>
-      <source srcset={`${c.texture}.avif`} type="image/avif" />
-      <img class="mat-hero__img" src={`${c.texture}.webp`} alt="" width="960" height="1280" fetchpriority="high" />
-    </picture>
-    <div class="mat-hero__content">
-      <p class="label">{plateNo(index)}, {groups[c.group]}</p>
-      <h1 data-reveal="lines">{c.name}</h1>
-      <p class="lede" style="color:var(--alabaster)">{c.line}</p>
-    </div>
-  </header>
-  <div data-cta-sentinel></div>
+  <MatHero c={c} index={index} />
 
   <section class="room section" aria-labelledby="story-title">
     <div class="wrap editorial">
@@ -51,22 +40,8 @@ const light = 180 + c.light;
     </div>
   </section>
 
-  <section class="room room--stone section" aria-labelledby="gallery-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label label--brass">Plates</p>
-        <h2 id="gallery-title" class="t-3" data-reveal="lines">Up <em>close</em>.</h2>
-      </div>
-      <div class="gallery">
-        {c.photo && <Plate base={c.photo.replace('.webp', '')} alt={`${c.name} in a room`} caption={`<b>${plateNo(index)}a</b>, ${c.name}, in a room`} loupe width={c.photoSize?.[0] ?? 1600} height={c.photoSize?.[1] ?? 1600} />}
-        <figure class="plate" data-reveal="fade">
-          <div class="plate__frame"><img class="detail-crop" src={`${c.texture}.webp`} alt={`${c.name}, macro detail`} width="960" height="1280" loading="lazy" decoding="async" style="transform:scale(2.4);--o:30% 40%" /></div>
-          <figcaption class="caption"><span><b>{plateNo(index)}b</b>, up close</span></figcaption>
-        </figure>
-      </div>
-      <p class="caption" style="margin-top:var(--space-m)">Photographs show the material in use. Ask for a physical sample to see the exact finish.</p>
-    </div>
-  </section>
+  <LightLab c={c} />
+  <CloseUp c={c} />
 
   <section class="room section" aria-labelledby="related-title">
     <div class="wrap">

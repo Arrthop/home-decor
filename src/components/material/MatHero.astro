@@ -1,0 +1,26 @@
+---
+/** Collection hero: the material full-bleed under a light that follows the cursor. */
+import { site, groups, plateNo, type Category } from '../../lib/content';
+interface Props { c: Category; index: number }
+const { c, index } = Astro.props;
+const base = c.photo!.replace('-1600.webp', '');
+---
+<header class="mat-hero mat-hero--lit" data-mat-hero style={`--tint:${c.tint}`}>
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset={`${base}.avif`} type="image/avif" />
+    <source media="(max-aspect-ratio: 1/1)" srcset={`${base}.webp`} type="image/webp" />
+    <source srcset={`${base}-800.avif 800w, ${base}-1600.avif 1600w`} sizes="100vw" type="image/avif" />
+    <img class="mat-hero__img" data-hero-img src={`${base}-1600.webp`} alt={`${c.name} in a room`} width={c.photoSize?.[0] ?? 1600} height={c.photoSize?.[1] ?? 1067} fetchpriority="high" />
+  </picture>
+  <div class="mat-hero__light" aria-hidden="true"></div>
+  <div class="mat-hero__content">
+    <p class="label">{plateNo(index)}, {groups[c.group]}</p>
+    <h1 data-reveal="lines">{c.name}</h1>
+    <p class="lede" style="color:var(--alabaster);max-width:36rem">{c.line}</p>
+    <div class="cta-row">
+      <a class="cta" style="--c:var(--alabaster)" href={`/contact/?material=${c.slug}&intent=samples#enquiry`}>{site.cta.samples}<span class="cta__arrow" aria-hidden="true"></span></a>
+      <a class="cta" style="--c:var(--alabaster)" href={`/contact/?material=${c.slug}&intent=quote#enquiry`}>{site.cta.quote}<span class="cta__arrow" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</header>
+<div data-cta-sentinel></div>
