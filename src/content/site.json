@@ -10,9 +10,31 @@
     "phoneHref": "tel:+919890191919",
     "whatsappHref": "https://wa.me/919890191919",
     "email": "[PLACEHOLDER: business email]",
-    "address": "[PLACEHOLDER: showroom address]",
-    "hours": "[PLACEHOLDER: opening hours]",
-    "mapEmbedUrl": ""
+    "showrooms": [
+      {
+        "city": "Kolhapur",
+        "lines": [
+          "Shahupuri 4th Lane",
+          "Kolhapur"
+        ],
+        "street": "Shahupuri 4th Lane",
+        "region": "Maharashtra",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Shahupuri%204th%20Lane%2C%20Kolhapur%2C%20Maharashtra",
+        "mapEmbed": "https://maps.google.com/maps?q=Shahupuri%204th%20Lane%2C%20Kolhapur%2C%20Maharashtra&output=embed"
+      },
+      {
+        "city": "Pune",
+        "lines": [
+          "G1, Akshay Complex Condominium",
+          "Dhole Patil Road, Pune"
+        ],
+        "street": "G1, Akshay Complex Condominium, Dhole Patil Road",
+        "region": "Maharashtra",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=G1%2C%20Akshay%20Complex%20Condominium%2C%20Dhole%20Patil%20Road%2C%20Pune%2C%20Maharashtra",
+        "mapEmbed": "https://maps.google.com/maps?q=G1%2C%20Akshay%20Complex%20Condominium%2C%20Dhole%20Patil%20Road%2C%20Pune%2C%20Maharashtra&output=embed"
+      }
+    ],
+    "hours": "[PLACEHOLDER: opening hours]"
   },
   "enquiry": {
     "endpoint": "",

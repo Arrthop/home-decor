@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
           <li><a href={site.contact.phoneHref} data-track="phone_click">{site.contact.phoneDisplay}</a></li>
           <li><a href={site.contact.whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">{site.cta.whatsapp}</a></li>
           {!isPlaceholder(site.contact.email) && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
-          <li class={isPlaceholder(site.contact.address) ? 'ph' : ''}>{isPlaceholder(site.contact.address) ? 'Showroom address: ' + shown(site.contact.address).toLowerCase() : site.contact.address}</li>
+          {site.contact.showrooms.map((r) => <li><a href={r.mapHref} target="_blank" rel="noopener">{r.lines.join(', ')}</a></li>)}
         </ul>
       </div>
       {groupsOrder.map((g) => (

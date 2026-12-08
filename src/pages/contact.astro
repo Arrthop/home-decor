@@ -19,18 +19,17 @@ const c = site.contact;
             <div><dt class="label">Phone</dt><dd><a href={c.phoneHref} data-track="phone_click">{c.phoneDisplay}</a></dd></div>
             <div><dt class="label">WhatsApp</dt><dd><a href={c.whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">{site.cta.whatsapp}</a></dd></div>
             <div><dt class="label">Email</dt><dd><Ph value={c.email} /></dd></div>
-            <div><dt class="label">Showroom</dt><dd><Ph value={c.address} /></dd></div>
             <div><dt class="label">Hours</dt><dd><Ph value={c.hours} /></dd></div>
           </dl>
-          <div class="map">
-            {c.mapEmbedUrl ? (
-              <iframe src={c.mapEmbedUrl} title="Map to the Home Decor showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            ) : (
-              <div class="map__placeholder">
-                <svg viewBox="0 0 400 300" aria-hidden="true"><g stroke="#B79A5B" stroke-width="0.5" fill="none" opacity="0.6"><path d="M0 60 Q120 90 200 70 T400 90" /><path d="M0 170 Q140 150 220 190 T400 160" /><path d="M90 0 Q110 140 70 300" /><path d="M290 0 Q260 150 310 300" /><circle cx="200" cy="150" r="5" fill="#B79A5B" /><circle cx="200" cy="150" r="16" /></g></svg>
-                <p class="caption" style="position:relative">The map appears here once the showroom address is added.</p>
+          <div class="showrooms">
+            {c.showrooms.map((r) => (
+              <div class="showroom">
+                <p class="label label--brass">Visit us, {r.city}</p>
+                <address class="showroom__addr serif">{r.lines.map((l) => <span>{l}</span>)}</address>
+                <div class="map"><iframe src={r.mapEmbed} title={`Map to the Home Decor showroom in ${r.city}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                <a class="cta" style="--c:var(--alabaster)" href={r.mapHref} target="_blank" rel="noopener">Get directions<span class="cta__arrow" aria-hidden="true"></span></a>
               </div>
-            )}
+            ))}
           </div>
         </aside>
       </div>

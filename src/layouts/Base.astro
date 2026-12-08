@@ -36,7 +36,7 @@ const business: Record<string, unknown> = {
   description: site.positioning,
   image: new URL('/assets/og/home.jpg', site.domain).href,
 };
-if (!isPlaceholder(site.contact.address)) business.address = site.contact.address;
+business.address = site.contact.showrooms.map((r) => ({ '@type': 'PostalAddress', streetAddress: r.street, addressLocality: r.city, addressRegion: r.region, addressCountry: 'IN' }));
 if (!isPlaceholder(site.contact.email)) business.email = site.contact.email;
 const graph: Record<string, unknown>[] = [business, ...jsonLd];
 if (crumbs) {

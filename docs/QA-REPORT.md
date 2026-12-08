@@ -32,5 +32,5 @@ Date: 8 December 2026. Build: Astro 5, 29 static pages.
 
 | Where | What is needed |
 | --- | --- |
-| `site.json` | Business email, showroom address, opening hours, map embed URL, analytics IDs |
+| `site.json` | Business email, opening hours, analytics IDs |
 | `brick.json` | Price per m², weight per m², coverage per box, minimum order, warranty, fire rating, installation method and adhesive |
