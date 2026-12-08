@@ -12,7 +12,6 @@ const experiences: [string, () => Promise<{ default: Init }>][] = [
   ['[data-hero]', () => import('./experiences/heroWall')],
   ['[data-mat-hero]', () => import('./experiences/matHero')],
   ['[data-light-lab]', () => import('./experiences/lightLab')],
-  ['[data-closeup]', () => import('./experiences/closeup')],
   ['[data-shade-lab]', () => import('./experiences/shadeLab')],
   ['[data-atlas]', () => import('./experiences/atlas')],
   ['[data-room]', () => import('./experiences/room')],

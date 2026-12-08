@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import MatHero from '../../components/material/MatHero.astro';
 import LightLab from '../../components/material/LightLab.astro';
-import CloseUp from '../../components/material/CloseUp.astro';
 import Cta from '../../components/Cta.astro';
 import StickyCta from '../../components/StickyCta.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
@@ -41,7 +40,6 @@ const related = c.related.map(categoryBySlug).filter(Boolean) as Category[];
   </section>
 
   <LightLab c={c} />
-  <CloseUp c={c} />
 
   <section class="room section" aria-labelledby="related-title">
     <div class="wrap">
