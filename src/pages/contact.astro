@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Ph from '../components/Ph.astro';
+import { site } from '../lib/content';
+const c = site.contact;
+---
+<Base title="Contact" og="contact" description="Order samples, request a quote or message Home Decor on WhatsApp. Phone +91 98901 91919." crumbs={[{ name: 'Contact', href: '/contact/' }]}>
+  <section class="room section" style="padding-top:calc(var(--space-xl) + 2rem)" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--brass">Contact</p>
+        <h1 id="contact-title" class="t-4" data-reveal="lines">Tell us about the <em>room</em>.</h1>
+      </div>
+      <div class="contact-grid">
+        <div id="enquiry"><EnquiryForm /></div>
+        <aside class="contact-block room--gallery room" style="padding:clamp(1.5rem,4vw,3rem)">
+          <dl>
+            <div><dt class="label">Phone</dt><dd><a href={c.phoneHref} data-track="phone_click">{c.phoneDisplay}</a></dd></div>
+            <div><dt class="label">WhatsApp</dt><dd><a href={c.whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">{site.cta.whatsapp}</a></dd></div>
+            <div><dt class="label">Email</dt><dd><Ph value={c.email} /></dd></div>
+            <div><dt class="label">Showroom</dt><dd><Ph value={c.address} /></dd></div>
+            <div><dt class="label">Hours</dt><dd><Ph value={c.hours} /></dd></div>
+          </dl>
+          <div class="map">
+            {c.mapEmbedUrl ? (
+              <iframe src={c.mapEmbedUrl} title="Map to the Home Decor showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            ) : (
+              <div class="map__placeholder">
+                <svg viewBox="0 0 400 300" aria-hidden="true"><g stroke="#B79A5B" stroke-width="0.5" fill="none" opacity="0.6"><path d="M0 60 Q120 90 200 70 T400 90" /><path d="M0 170 Q140 150 220 190 T400 160" /><path d="M90 0 Q110 140 70 300" /><path d="M290 0 Q260 150 310 300" /><circle cx="200" cy="150" r="5" fill="#B79A5B" /><circle cx="200" cy="150" r="16" /></g></svg>
+                <p class="caption" style="position:relative">The map appears here once the showroom address is added.</p>
+              </div>
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

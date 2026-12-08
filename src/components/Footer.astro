@@ -1,0 +1,42 @@
+---
+import { site, categories, groups, shown, isPlaceholder } from '../lib/content';
+const groupsOrder = ['interior', 'exterior', 'stairs', 'brick'];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer room room--gallery">
+  <div class="wrap">
+    <img class="footer-logo" src="/assets/brand/logo-alabaster-640.webp" alt="Home Decor" width="636" height="237" loading="lazy" />
+    <p class="footer-big">Hold the sample. <em style="color:var(--aged-brass)">Then</em> decide.</p>
+    <div class="footer-grid">
+      <div>
+        <p class="label" style="margin-bottom:0.8rem">Home Decor</p>
+        <ul>
+          <li>Est. {site.established}</li>
+          <li><a href={site.contact.phoneHref} data-track="phone_click">{site.contact.phoneDisplay}</a></li>
+          <li><a href={site.contact.whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">{site.cta.whatsapp}</a></li>
+          {!isPlaceholder(site.contact.email) && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
+          <li class={isPlaceholder(site.contact.address) ? 'ph' : ''}>{isPlaceholder(site.contact.address) ? 'Showroom address: ' + shown(site.contact.address).toLowerCase() : site.contact.address}</li>
+        </ul>
+      </div>
+      {groupsOrder.map((g) => (
+        <div>
+          <p class="label" style="margin-bottom:0.8rem">{groups[g as keyof typeof groups]}</p>
+          <ul>{categories.filter((c) => c.group === g).map((c) => <li><a href={`/collections/${c.slug}/`}>{c.name}</a></li>)}</ul>
+        </div>
+      ))}
+      <div>
+        <p class="label" style="margin-bottom:0.8rem">Visit</p>
+        <ul>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/contact/#enquiry">{site.cta.samples}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>&copy; {year} Home Decor. <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></p>
+      <p><a href={site.credit.href} rel="noopener" target="_blank">{site.credit.label}</a></p>
+    </div>
+  </div>
+</footer>

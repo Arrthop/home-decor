@@ -1,0 +1,44 @@
+---
+import { categories, groups, site, emphasise, plateNo } from '../lib/content';
+---
+<section class="room room--gallery atlas" data-atlas aria-labelledby="atlas-title">
+  <div class="wrap section--tight" style="padding-bottom:0">
+    <div class="section-head" style="margin-bottom:var(--space-m)">
+      <p class="label label--brass">Material atlas</p>
+      <h2 id="atlas-title" data-reveal="lines" set:html={emphasise(site.home.atlasTitle)} />
+      <p class="lede muted">{site.home.atlasIntro}</p>
+    </div>
+  </div>
+  <div class="atlas__viewport">
+    <ul class="atlas__track" role="list">
+      {categories.map((c, i) => (
+        <li>
+          <a class="shelf-card" href={`/collections/${c.slug}/`} data-plate={c.slug} data-cursor="View" style={`--light:${180 + c.light}deg`}>
+            {c.flagship && <span class="shelf-card__badge">New</span>}
+            <span class="shelf-card__img">
+              <img src={c.group === 'brick' ? `${c.texture}.webp` : `${c.texture}-sm.webp`} alt="" loading="lazy" decoding="async" width="480" height="640" />
+            </span>
+            <span class="shelf-card__meta">
+              <span class="label" style="color:var(--alabaster-muted)">{plateNo(i)}, {groups[c.group]}</span>
+              <span class="shelf-card__name">{c.name}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <dialog class="plate-dialog" data-plate-dialog aria-labelledby="plate-dialog-title">
+    <div class="plate-dialog__inner">
+      <button type="button" class="plate-dialog__close" data-close aria-label="Close plate">&#10005;</button>
+      <div class="plate-dialog__img"><img data-img src="" alt="" data-loupe="" /></div>
+      <div class="plate-dialog__body">
+        <p class="label label--brass" data-no></p>
+        <h2 id="plate-dialog-title" class="t-3" data-name></h2>
+        <p class="lede" data-line></p>
+        <p class="caption" data-uses></p>
+        <div class="cta-row"><a class="cta" data-link href="/">Study the material<span class="cta__arrow" aria-hidden="true"></span></a></div>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" data-atlas-data set:html={JSON.stringify(categories.map((c, i) => ({ slug: c.slug, name: c.name, line: c.line, uses: c.uses, tint: c.tint, light: c.light, no: `${plateNo(i)}, ${groups[c.group]}`, img: c.photo ?? `${c.texture}.webp` })))} />
+</section>

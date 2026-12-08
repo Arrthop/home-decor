@@ -1,0 +1,96 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HeroWall from '../../../components/HeroWall.astro';
+import Plate from '../../../components/Plate.astro';
+import Cta from '../../../components/Cta.astro';
+import Benefits from '../../../components/Benefits.astro';
+import FourMM from '../../../components/FourMM.astro';
+import ShadeLab from '../../../components/ShadeLab.astro';
+import StickyCta from '../../../components/StickyCta.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import Ph from '../../../components/Ph.astro';
+import { brick, shades, site, isPlaceholder } from '../../../lib/content';
+
+const product = (name: string, list: typeof shades) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name,
+  brand: { '@type': 'Brand', name: 'Home Decor' },
+  category: 'Brick cladding',
+  description: `${name}. Brick slips, 230 x 60 mm, 4 mm thick. ${list.length} shades.`,
+  size: '230 x 60 mm',
+  depth: { '@type': 'QuantitativeValue', value: 4, unitCode: 'MMT' },
+  image: list.map((s) => new URL(`${s.texture}.webp`, site.domain).href),
+  url: new URL('/collections/brick-cladding/', site.domain).href,
+});
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: brick.faq.filter((f) => !isPlaceholder(f.a)).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Brick Cladding"
+  og="brick-cladding"
+  description="Brick Cladding by Home Decor: brick slips 230 x 60 mm and 4 mm thick, in sixteen shades across the Plain and Rusty series. Order samples."
+  jsonLd={[product('Brick Cladding', shades), faqLd]}
+  crumbs={[{ name: 'Collections', href: '/collections/' }, { name: 'Brick Cladding', href: '/collections/brick-cladding/' }]}
+  preloadImages={[
+    { href: '/assets/walls/wall-plain-1200.avif', type: 'image/avif', media: '(max-width: 900px)' },
+    { href: '/assets/walls/wall-plain-2400.avif', type: 'image/avif', media: '(min-width: 901px)' },
+  ]}
+>
+  <HeroWall />
+
+  <section class="room section" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--brass">Eight things the catalogue promises</p>
+        <h2 id="benefits-title" data-reveal="lines">Thin, light and <em>made</em> for weather.</h2>
+      </div>
+      <Benefits />
+    </div>
+  </section>
+
+  <FourMM />
+
+  <section class="room section" aria-labelledby="series-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--brass">Two series</p>
+        <h2 id="series-title" data-reveal="lines">Plain and <em>Rusty</em>.</h2>
+      </div>
+      <div class="series-switch">
+        {brick.series.map((s) => (
+          <a class="series-card" href={`/collections/brick-cladding/${s.id}/`} data-expand data-cursor="View">
+            <Plate base={`${s.plate}-1600`} alt={s.plateAlt} caption={`<b>${s.name} series</b>, ${shades.filter((x) => x.series === s.id).length} shades`} meta="230 x 60 mm, 4 mm" width={1600} height={800} />
+            <p class="muted">{s.line}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ShadeLab />
+
+  <section class="room section" aria-labelledby="faq-title">
+    <div class="wrap editorial">
+      <div class="ed-c">
+        <p class="label label--brass">Questions</p>
+        <h2 id="faq-title" class="t-3" data-reveal="lines" style="margin-top:1rem">What we can <em>tell</em> you.</h2>
+        <p class="muted" style="margin-top:1rem">Answers come from the catalogue. Anything it does not cover, we confirm with you directly.</p>
+      </div>
+      <div class="faq ed-d">
+        {brick.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p><Ph value={f.a} /></p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta title="Sixteen shades. Hold the sample. Then decide." material="brick-cladding" />
+  <StickyCta material="brick-cladding" />
+</Base>

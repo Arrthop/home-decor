@@ -1,0 +1,31 @@
+---
+import { site, emphasise } from '../lib/content';
+const layers = [
+  { cls: 'layer-floor', slug: 'wooden-flooring', name: 'Wooden flooring', bg: '/assets/materials/wooden-flooring.webp', tag: [12, 88] },
+  { cls: 'layer-brick', slug: 'brick-cladding', name: 'Brick cladding', bg: '/assets/walls/wall-plain-1200.webp', tag: [38, 10] },
+  { cls: 'layer-panels', slug: 'fluted-wall-panels', name: 'Fluted wall panels', bg: '/assets/materials/fluted-wall-panels-sm.webp', tag: [2, 10] },
+  { cls: 'layer-blinds', slug: 'blinds', name: 'Blinds', bg: '/assets/materials/blinds-sm.webp', tag: [76, 60] },
+  { cls: 'layer-curtains', slug: 'curtains-and-sheers', name: 'Curtains and sheers', bg: '/assets/materials/curtains-and-sheers-sm.webp', tag: [74, 6] },
+  { cls: 'layer-carpet', slug: 'wall-to-wall-carpets', name: 'Carpet', bg: '/assets/materials/wall-to-wall-carpets-sm.webp', tag: [42, 80] },
+];
+---
+<section class="room section" data-room aria-labelledby="room-title">
+  <div class="wrap room-asm">
+    <div>
+      <p class="label label--brass">Room assembly</p>
+      <h2 id="room-title" class="t-3" data-reveal="lines" set:html={emphasise(site.home.roomTitle)} style="margin-block:1rem 2rem" />
+      <ol class="room-asm__list">
+        {layers.map((l) => <li data-layer-name><a href={`/collections/${l.slug}/`}>{l.name}</a></li>)}
+      </ol>
+    </div>
+    <div class="elevation" role="img" aria-label="A room elevation built from Home Decor materials: wooden floor, a brick accent wall, fluted panels, blinds, curtains and a carpet.">
+      <div class="elevation__layer layer-wall"></div>
+      {layers.map((l) => (
+        <div class:list={['elevation__layer', l.cls]} data-layer style={`background-image:url(${l.bg})`}>
+        </div>
+      ))}
+      <div class="elevation__layer layer-shade"></div>
+      {layers.map((l) => <span class="elevation__tag" data-tag style={`left:${l.tag[0]}%;top:${l.tag[1]}%`}>{l.name}</span>)}
+    </div>
+  </div>
+</section>

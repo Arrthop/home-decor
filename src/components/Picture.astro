@@ -1,0 +1,12 @@
+---
+/** A texture or photo. Pass base (no extension) for avif + webp, or src for a single file. */
+interface Props { base?: string; src?: string; alt: string; loading?: 'lazy' | 'eager'; priority?: boolean; width?: number; height?: number; class?: string; loupe?: boolean; sizes?: string }
+const { base, src, alt, loading = 'lazy', priority = false, width = 960, height = 1280, class: cls, loupe = false, sizes = '100vw' } = Astro.props;
+const fallback = src ?? `${base}.webp`;
+const loupeSrc = loupe ? fallback : undefined;
+---
+<picture>
+  {base && <source srcset={`${base}.avif`} type="image/avif" sizes={sizes} />}
+  {base && <source srcset={`${base}.webp`} type="image/webp" sizes={sizes} />}
+  <img src={fallback} alt={alt} loading={priority ? 'eager' : loading} fetchpriority={priority ? 'high' : 'auto'} decoding="async" width={width} height={height} class={cls} data-loupe={loupeSrc} />
+</picture>

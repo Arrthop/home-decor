@@ -1,0 +1,8 @@
+{
+  "note": "Every project here is a template. Replace each [PLACEHOLDER] with a real, approved case study before launch, or set draft to true to hide it.",
+  "items": [
+    { "slug": "residence", "draft": false, "sector": "Luxury residences", "title": "[PLACEHOLDER: residence project name]", "location": "[PLACEHOLDER: city]", "year": "[PLACEHOLDER: year]", "materials": ["brick-cladding", "wooden-flooring", "curtains-and-sheers"], "summary": "[PLACEHOLDER: two-sentence brief and outcome]", "cover": "/assets/plates/plate-plain-living-room-1600.webp", "coverAlt": "Living room with a red brick accent wall" },
+    { "slug": "hospitality", "draft": false, "sector": "Hospitality", "title": "[PLACEHOLDER: hospitality project name]", "location": "[PLACEHOLDER: city]", "year": "[PLACEHOLDER: year]", "materials": ["brick-cladding", "upholstery-fabric", "wall-to-wall-carpets"], "summary": "[PLACEHOLDER: two-sentence brief and outcome]", "cover": "/assets/plates/plate-rusty-lounge-1600.webp", "coverAlt": "Lounge with a pale brick wall and a leather sofa" },
+    { "slug": "apartments", "draft": false, "sector": "Villas and apartments", "title": "[PLACEHOLDER: apartment project name]", "location": "[PLACEHOLDER: city]", "year": "[PLACEHOLDER: year]", "materials": ["brick-cladding", "wooden-louvers", "wooden-deck-flooring"], "summary": "[PLACEHOLDER: two-sentence brief and outcome]", "cover": "/assets/plates/plate-rusty-apartments-1600.webp", "coverAlt": "Brick apartment blocks around a lawn" }
+  ]
+}

@@ -1,0 +1,74 @@
+/* The Material Library: design tokens. See docs/DESIGN-SYSTEM.md. */
+:root {
+  /* Palette */
+  --obsidian-green: #0e1a16;
+  --verdigris-shadow: #16282a;
+  --alabaster: #f2ede4;
+  --travertine: #d9cdb8;
+  --aged-brass: #b79a5b;
+  --clay: #a8563b; /* brick and terracotta moments only, never UI */
+  --smoked-umber: #2b211b;
+
+  /* Derived, used sparingly */
+  --brass-soft: color-mix(in oklab, var(--aged-brass) 45%, transparent);
+  --brass-text: #7a612c; /* brass dark enough for AA (5:1) on Alabaster */
+  --umber-muted: #5e5045;
+  --alabaster-muted: #b9b3a6;
+
+  /* Room defaults (daylight) */
+  --bg: var(--alabaster);
+  --fg: var(--smoked-umber);
+  --fg-muted: var(--umber-muted);
+  --line: var(--travertine);
+  --accent: var(--brass-text);
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --step--2: clamp(0.69rem, 0.66rem + 0.12vw, 0.76rem);
+  --step--1: clamp(0.83rem, 0.79rem + 0.18vw, 0.94rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
+  --step-3: clamp(2.1rem, 1.5rem + 2.8vw, 4rem);
+  --step-4: clamp(2.7rem, 1.6rem + 5vw, 6.4rem);
+  --step-5: clamp(3.2rem, 1.4rem + 8vw, 9.5rem);
+  --tracking-label: 0.22em;
+
+  /* Space */
+  --gutter: clamp(1rem, 0.5rem + 2.6vw, 3.5rem);
+  --space-s: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
+  --space-m: clamp(1.5rem, 1.1rem + 1.8vw, 3rem);
+  --space-l: clamp(3rem, 2rem + 5vw, 7.5rem);
+  --space-xl: clamp(5rem, 3rem + 9vw, 12rem);
+  --measure: 34rem;
+  --max: 1680px;
+
+  /* Motion */
+  --ease-atelier: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-reveal: 1.2s;
+  --dur-ui: 0.45s;
+
+  --hairline: 1px solid var(--line);
+  --frame: 1px solid var(--aged-brass);
+}
+
+/* Gallery rooms (dark) */
+.room--gallery {
+  --bg: var(--obsidian-green);
+  --fg: var(--alabaster);
+  --fg-muted: var(--alabaster-muted);
+  --line: color-mix(in oklab, var(--aged-brass) 38%, transparent);
+  --accent: var(--aged-brass);
+}
+.room--layered {
+  --bg: var(--verdigris-shadow);
+  --fg: var(--alabaster);
+  --fg-muted: var(--alabaster-muted);
+  --line: color-mix(in oklab, var(--aged-brass) 38%, transparent);
+  --accent: var(--aged-brass);
+}
+.room--stone {
+  --bg: color-mix(in oklab, var(--travertine) 55%, var(--alabaster));
+}

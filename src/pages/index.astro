@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import LibraryHero from '../components/LibraryHero.astro';
+import Plate from '../components/Plate.astro';
+import Cta from '../components/Cta.astro';
+import Atlas from '../components/Atlas.astro';
+import RoomAssembly from '../components/RoomAssembly.astro';
+import Process from '../components/Process.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { site, categories, groups, emphasise } from '../lib/content';
+const groupOrder = ['interior', 'exterior', 'stairs', 'brick'] as const;
+const groupTitle: Record<string, string> = { interior: 'Interiors', exterior: 'Exteriors', stairs: 'Stairs and sport', brick: 'New' };
+const thumb = (c: (typeof categories)[number]) => (c.group === 'brick' ? '/assets/walls/wall-mixed-1200.webp' : `${c.texture}-sm.webp`);
+---
+<Base
+  title={`${site.name}, the material library`}
+  description="Home Decor keeps a library of floors, walls, fabrics and facades for architects, designers, builders and homeowners: sixteen materials, sourced across the world since 2011."
+  preloadImages={[{ href: '/assets/brand/logo-alabaster-640.webp', type: 'image/webp' }]}
+>
+  <LibraryHero />
+
+  <section class="room section" aria-labelledby="intro-title">
+    <div class="wrap editorial">
+      <div class="ed-a" style="display:grid;gap:1.6rem">
+        <p class="label label--brass">Home Decor, since {site.established}</p>
+        <h2 id="intro-title" class="t-4" data-reveal="lines" set:html={emphasise(site.home.introTitle)} />
+        <p class="lede" data-reveal="fade">{site.home.introBody}</p>
+        <div class="cta-row" data-reveal="fade">
+          <Cta href="/collections/">See the collections</Cta>
+          <Cta href="/about/">How we source</Cta>
+        </div>
+      </div>
+      <div class="ed-b ed-offset">
+        <Plate src="/assets/photos/fluted-wall-panels.webp" alt="A living room wall finished in fluted panels" caption="<b>Plate 01</b>, Fluted wall panels" meta="Interiors" ratio="4 / 5" width={800} height={730} />
+      </div>
+    </div>
+  </section>
+
+  <Atlas />
+
+  <section class="room room--stone section" aria-labelledby="groups-title">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:var(--space-m)">
+        <p class="label label--brass">The library, by room</p>
+        <h2 id="groups-title" class="t-4" data-reveal="lines">Floors, walls, fabrics and <em>facades</em>.</h2>
+      </div>
+      <div class="groups">
+        {groupOrder.map((g) => (
+          <div class="group" data-reveal="fade">
+            <h3>{groupTitle[g] ?? groups[g]}</h3>
+            <ul>
+              {categories.filter((c) => c.group === g).map((c) => (
+                <li><a href={`/collections/${c.slug}/`}><span>{c.name}</span><img src={thumb(c)} alt="" width="42" height="42" loading="lazy" decoding="async" /></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <RoomAssembly />
+
+  <section class="room room--gallery section" aria-labelledby="brick-title">
+    <div class="wrap editorial">
+      <div class="ed-a" style="display:grid;gap:1.4rem">
+        <p class="label"><span style="color:var(--clay)">New</span> in the library</p>
+        <h2 id="brick-title" class="t-4" data-reveal="lines">Brick <em>Cladding</em>, at four millimetres.</h2>
+        <p class="lede">The face of a real brick, 230 x 60 mm, in sixteen shades across the Plain and Rusty series.</p>
+        <div class="cta-row">
+          <Cta href="/collections/brick-cladding/">Explore the collection</Cta>
+          <Cta href="/contact/?material=brick-cladding&intent=samples#enquiry">{site.cta.samples}</Cta>
+        </div>
+      </div>
+      <div class="ed-b">
+        <Plate base="/assets/plates/plate-rusty-facade-windows-1600" alt="Brick facade with two arched stone window surrounds" caption="<b>Plate 17</b>, Brick Cladding, Rusty series" meta="New" ratio="4 / 3" width={1600} height={867} />
+      </div>
+    </div>
+  </section>
+
+  <Process />
+
+  <section class="room section" aria-labelledby="industries-title">
+    <div class="wrap editorial">
+      <div class="ed-c">
+        <p class="label label--brass">Who we work with</p>
+        <h2 id="industries-title" class="t-3" data-reveal="lines" style="margin-top:1rem">Architects, designers, builders and the people who <em>live</em> in the rooms.</h2>
+      </div>
+      <ul class="industries ed-d">
+        {site.industries.map((i) => <li data-reveal="fade">{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

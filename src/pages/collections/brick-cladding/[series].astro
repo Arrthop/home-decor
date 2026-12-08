@@ -1,0 +1,67 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cta from '../../../components/Cta.astro';
+import ShadeGrid from '../../../components/ShadeGrid.astro';
+import ShadeLab from '../../../components/ShadeLab.astro';
+import StickyCta from '../../../components/StickyCta.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import { brick, shades, site } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return brick.series.map((s) => ({ params: { series: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const list = shades.filter((x) => x.series === s.id);
+const other = brick.series.find((x) => x.id !== s.id)!;
+const product = {
+  '@context': 'https://schema.org',
+  '@type': 'ProductGroup',
+  name: `${s.name} Brick`,
+  brand: { '@type': 'Brand', name: 'Home Decor' },
+  description: `${s.name} series brick slips, 230 x 60 mm, 4 mm thick, ${list.length} shades.`,
+  variesBy: 'https://schema.org/color',
+  hasVariant: list.map((x) => ({
+    '@type': 'Product', name: `${s.name} Brick ${x.code}`, sku: x.code.replace(' ', '-'), color: x.name,
+    brand: { '@type': 'Brand', name: 'Home Decor' }, image: new URL(`${x.texture}.webp`, site.domain).href,
+  })),
+  url: new URL(`/collections/brick-cladding/${s.id}/`, site.domain).href,
+};
+---
+<Base
+  title={`${s.name} Brick, ${list.length} shades`}
+  og={`brick-${s.id}`}
+  description={`${s.name} series brick cladding by Home Decor: ${list.length} shades (${list.map((x) => x.code).join(', ')}), 230 x 60 mm, 4 mm thick.`}
+  jsonLd={[product]}
+  crumbs={[{ name: 'Collections', href: '/collections/' }, { name: 'Brick Cladding', href: '/collections/brick-cladding/' }, { name: `${s.name} series`, href: `/collections/brick-cladding/${s.id}/` }]}
+>
+  <header class="mat-hero" style="--tint:#A8563B;--light:120deg">
+    <picture>
+      <source srcset={`${s.plate}-800.avif 800w, ${s.plate}-1600.avif 1600w`} type="image/avif" sizes="100vw" />
+      <img class="mat-hero__img" src={`${s.plate}-1600.webp`} alt={s.plateAlt} width="1600" height="800" fetchpriority="high" />
+    </picture>
+    <div class="mat-hero__content">
+      <p class="label">Brick Cladding, {s.name} series</p>
+      <h1 data-reveal="lines">{s.name} <em style="color:var(--travertine)">Brick</em></h1>
+      <p class="lede" style="color:var(--alabaster)">{s.line}</p>
+    </div>
+  </header>
+  <div data-cta-sentinel></div>
+
+  <section class="room section" aria-labelledby="shades-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--brass">{list.length} shades, 230 x 60 mm, 4 mm</p>
+        <h2 id="shades-title" data-reveal="lines">Every shade, <em>photographed</em> from the sample.</h2>
+        <p class="muted">Hover a swatch to study it through the loupe. On a phone, press and hold.</p>
+      </div>
+      <ShadeGrid list={list} seriesName={s.name} />
+      <div class="cta-row" style="margin-top:var(--space-m)">
+        <Cta href={`/collections/brick-cladding/${other.id}/`}>See the {other.name} series</Cta>
+      </div>
+    </div>
+  </section>
+
+  <ShadeLab series={s.id as 'plain' | 'rusty'} />
+  <ClosingCta title={`Order ${s.name} samples.`} material="brick-cladding" />
+  <StickyCta material="brick-cladding" />
+</Base>

@@ -1,0 +1,40 @@
+---
+/** True-proportion cross-section of the 4 mm slip, then a gentle bend. */
+---
+<section class="room room--stone fourmm" data-fourmm aria-labelledby="fourmm-title">
+  <div class="fourmm__pin wrap">
+    <div class="fourmm__copy">
+      <p class="label label--brass">The 4 mm moment</p>
+      <h2 id="fourmm-title">Brick, at <em>four</em> millimetres.</h2>
+      <div class="fourmm__steps">
+        <p class="fourmm__step lede">Face on, it is a full brick face: 230 by 60 millimetres.</p>
+        <p class="fourmm__step lede">Turn it on edge and there is almost nothing there. Four millimetres, drawn here at true proportion.</p>
+        <p class="fourmm__step lede">Light in weight and flexible, so a single slip will bend gently in the hand.</p>
+      </div>
+    </div>
+    <div class="fourmm__stage">
+      <svg viewBox="0 0 270 120" role="img" aria-label="A 230 by 60 millimetre brick slip shown face on, then edge on at its true 4 millimetre thickness, then bending gently.">
+        <defs>
+          <clipPath id="slip-clip"><rect x="20" y="25" width="230" height="60" rx="0.6" /></clipPath>
+        </defs>
+        <g data-slip style="transform-origin: 135px 55px">
+          <image href="/assets/bricks/brick-plain-cbk-12.webp" x="20" y="25" width="230" height="60" preserveAspectRatio="xMidYMid slice" clip-path="url(#slip-clip)" />
+          <rect data-core x="20" y="25" width="230" height="60" fill="#A8563B" opacity="0" />
+        </g>
+        <path data-bend d="" fill="#A8563B" opacity="0" />
+        <g data-dim-face class="dim">
+          <path d="M20 96 v6 M250 96 v6 M20 99 h230" />
+          <path d="M10 25 h6 M10 85 h6 M13 25 v60" />
+        </g>
+        <text data-dim-face class="dim-text" x="135" y="110" text-anchor="middle">230 MM</text>
+        <text data-dim-face class="dim-text" x="6" y="58" text-anchor="middle" transform="rotate(-90 6 58)">60 MM</text>
+        <g data-dim-edge opacity="0">
+          <circle cx="232" cy="55" r="15" fill="none" class="dim" />
+          <path class="dim" d="M244 46 L258 34 M244 64 L258 76" />
+          <text class="dim-text" x="258" y="30" text-anchor="end">4 MM</text>
+          <text class="dim-text" x="135" y="72" text-anchor="middle">EDGE ON, TRUE PROPORTION</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>

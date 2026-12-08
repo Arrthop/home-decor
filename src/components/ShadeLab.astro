@@ -1,0 +1,126 @@
+---
+import { shades, brick, site, emphasise } from '../lib/content';
+interface Props { series?: 'all' | 'plain' | 'rusty'; id?: string }
+const { series = 'all', id = 'shade-lab' } = Astro.props;
+const first = shades.find((s) => series === 'all' || s.series === series)!;
+---
+<section class="room room--gallery section" id={id} data-shade-lab data-series={series} aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label label--brass">Shade lab</p>
+      <h2 id={`${id}-title`} data-reveal="lines" set:html={emphasise(site.home.shadeLabTitle)} />
+      <p class="lede muted">Build a wall from any shade, or mix two or three. Change the mortar and the bond, then move your cursor over the wall to rake the light across it.</p>
+    </div>
+    <div class="lab">
+      <div class="lab__stage" data-lab-stage data-cursor="Light">
+        <div class="lab__fallback" data-lab-fallback style={`background-image:url(${first.texture}.webp)`}></div>
+        <canvas aria-hidden="true"></canvas>
+        <svg class="lab__scene" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2b20" /><stop offset="1" stop-color="#1b140f" /></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2e2a" /><stop offset="0.55" stop-color="#0e1a16" /><stop offset="1" stop-color="#16282a" /></linearGradient>
+            <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity="0.45" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialGradient>
+          </defs>
+          <g data-scene="living" class="is-on">
+            <rect x="0" y="905" width="1600" height="195" fill="url(#floorg)" />
+            <rect x="0" y="893" width="1600" height="14" fill="#e9e2d6" opacity="0.9" />
+            <ellipse cx="800" cy="905" rx="420" ry="40" fill="url(#shadow)" />
+            <path d="M470 760 q0-40 40-40 h580 q40 0 40 40 v110 h-660z" fill="#1d1713" />
+            <path d="M440 790 q0-22 22-22 h36 v122 h-58z M1102 768 h36 q22 0 22 22 v100 h-58z" fill="#251d18" />
+            <rect x="505" y="740" width="270" height="70" rx="14" fill="#2b231d" />
+            <rect x="825" y="740" width="270" height="70" rx="14" fill="#2b231d" />
+            <path d="M470 870 h660 v14 h-660z" fill="#120e0b" />
+            <rect x="488" y="884" width="10" height="20" fill="#120e0b" /><rect x="1102" y="884" width="10" height="20" fill="#120e0b" />
+            <path d="M300 905 l40-330 M340 575 l-70 0 l20-70 l100 0 l20 70 z" stroke="#b79a5b" stroke-width="3" fill="#e8dcc0" fill-opacity="0.9" />
+            <circle cx="340" cy="905" r="2" fill="#b79a5b" />
+            <rect x="1240" y="800" width="130" height="105" fill="#1d1713" />
+            <path d="M1270 800 c-6-60 30-90 34-130 c10 40 36 70 26 130 z" fill="#24301f" opacity="0.95" />
+          </g>
+          <g data-scene="cafe">
+            <rect x="0" y="1035" width="1600" height="65" fill="#4a4845" />
+            <rect x="290" y="430" width="1020" height="64" fill="#0e1a16" />
+            <rect x="290" y="494" width="1020" height="8" fill="#b79a5b" />
+            <rect x="320" y="520" width="960" height="515" fill="url(#glass)" />
+            <g stroke="#b79a5b" stroke-width="5" fill="none"><rect x="320" y="520" width="960" height="515" /><path d="M560 520 v515 M800 520 v515 M1040 520 v515 M320 690 h720" /></g>
+            <path d="M1060 560 h200 v475 h-200z" fill="#0b1411" stroke="#b79a5b" stroke-width="3" />
+            <circle cx="1080" cy="800" r="5" fill="#b79a5b" />
+            <path d="M340 600 l60 -60 M380 640 l120 -120 M620 610 l70 -70" stroke="#f2ede4" stroke-opacity="0.08" stroke-width="18" />
+            <g fill="#1b1612"><ellipse cx="200" cy="955" rx="70" ry="10" /><rect x="196" y="955" width="8" height="80" /><path d="M110 1035 l20-80 h34 l-6 80z M290 1035 l-20-80 h-34 l6 80z" opacity="0.9" /></g>
+            <g fill="#1b1612"><ellipse cx="1430" cy="955" rx="70" ry="10" /><rect x="1426" y="955" width="8" height="80" /><path d="M1340 1035 l20-80 h34 l-6 80z M1520 1035 l-20-80 h-34 l6 80z" opacity="0.9" /></g>
+          </g>
+          <g data-scene="exterior">
+            <rect x="0" y="0" width="1600" height="54" fill="#d9cdb8" /><rect x="0" y="54" width="1600" height="10" fill="#b7ab95" />
+            <g fill="#d9cdb8"><rect x="360" y="230" width="280" height="580" /><rect x="960" y="230" width="280" height="580" /></g>
+            <g fill="#e7ddcb"><path d="M340 230 l40-46 h240 l40 46z" /><path d="M940 230 l40-46 h240 l40 46z" /></g>
+            <g fill="url(#glass)"><rect x="392" y="262" width="216" height="516" /><rect x="992" y="262" width="216" height="516" /></g>
+            <g stroke="#d9cdb8" stroke-width="8"><path d="M500 262 v516 M392 460 h216 M1100 262 v516 M992 460 h216" /></g>
+            <rect x="340" y="810" width="320" height="22" fill="#e7ddcb" /><rect x="940" y="810" width="320" height="22" fill="#e7ddcb" />
+            <rect x="0" y="905" width="1600" height="26" fill="#d9cdb8" />
+            <rect x="0" y="1000" width="1600" height="100" fill="#6e665c" />
+            <rect x="0" y="1000" width="1600" height="6" fill="#857b6e" />
+          </g>
+        </svg>
+        <div class="lab__readout"><span data-readout>{first.code}, {first.name}</span><span>230 x 60 mm, 4 mm thick</span></div>
+      </div>
+      <div class="lab__panel">
+        <fieldset>
+          <legend class="label">Series</legend>
+          <div class="seg" data-control="series">
+            {[['all', 'All sixteen'], ['plain', 'Plain'], ['rusty', 'Rusty']].map(([v, l]) => (
+              <label><input type="radio" name={`${id}-series`} value={v} checked={v === series} /><span>{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div>
+          <p class="label" id={`${id}-shades`} style="margin-bottom:0.8rem">Shade <span class="visually-hidden">(use arrow keys to move, Enter to choose)</span></p>
+          <ul class="chips" role="group" aria-labelledby={`${id}-shades`} data-chips>
+            {shades.map((s, i) => (
+              <li>
+                <button type="button" class="chip" data-shade={s.id} data-series={s.series} aria-pressed={s.id === first.id ? 'true' : 'false'} tabindex={s.id === first.id ? 0 : -1} aria-label={`${s.code}, ${s.name}, ${s.series} series`}>
+                  <span class="chip__swatch" style={`background-image:url(${s.texture}.webp)`}></span>
+                  <span class="chip__order" aria-hidden="true"></span>
+                  <span class="chip__code">{s.code}</span>
+                  <span class="chip__name">{s.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <fieldset>
+          <legend class="label">Mix</legend>
+          <div class="seg"><label><input type="checkbox" data-control="mix" /><span>Mix two or three shades</span></label></div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Mortar</legend>
+          <div class="seg" data-control="mortar">
+            {[['light', 'Light'], ['dark', 'Dark'], ['none', 'None']].map(([v, l], i) => (
+              <label><input type="radio" name={`${id}-mortar`} value={v} checked={i === 0} /><span>{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Bond</legend>
+          <div class="seg" data-control="bond">
+            {[['running', 'Running'], ['stack', 'Stack'], ['mixed', 'Mixed']].map(([v, l], i) => (
+              <label><input type="radio" name={`${id}-bond`} value={v} checked={i === 0} /><span>{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Scene</legend>
+          <div class="seg" data-control="scene">
+            {[['living', 'Living room wall'], ['cafe', 'Cafe facade'], ['exterior', 'Exterior elevation']].map(([v, l], i) => (
+              <label><input type="radio" name={`${id}-scene`} value={v} checked={i === 0} /><span>{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <p class="lab__selection" aria-live="polite" data-selection>Selected: {first.code}, {first.name}</p>
+        <p class="honesty">Check the physical sample. {brick.honesty.short.split('. ')[0]}.</p>
+        <div class="cta-row">
+          <a class="cta cta--solid" href={`/contact/?shades=${encodeURIComponent(first.code)}#enquiry`} data-order>Order these samples<span class="cta__arrow" aria-hidden="true"></span></a>
+          <a class="cta" href={site.contact.whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">{site.cta.whatsapp}<span class="cta__arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

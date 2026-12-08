@@ -1,0 +1,13 @@
+---
+import Picture from './Picture.astro';
+interface Props { base?: string; src?: string; alt: string; caption?: string; meta?: string; ratio?: string; loupe?: boolean; priority?: boolean; width?: number; height?: number; class?: string; bleed?: boolean }
+const { caption, meta, ratio, class: cls, bleed, ...img } = Astro.props;
+---
+<figure class:list={['plate', cls, { 'plate--bleed': bleed }]} data-reveal="fade">
+  <div class="plate__frame" style={ratio ? `aspect-ratio:${ratio}` : undefined}>
+    <Picture {...img} />
+  </div>
+  {(caption || meta) && (
+    <figcaption class="caption"><span set:html={caption} />{meta && <span>{meta}</span>}</figcaption>
+  )}
+</figure>

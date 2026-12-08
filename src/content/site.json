@@ -1,0 +1,105 @@
+{
+  "name": "Home Decor",
+  "domain": "https://homedecorco.in",
+  "established": 2011,
+  "positioning": "Surfaces and materials for architects, interior designers, builders and homeowners. Sourced across the world, chosen by hand.",
+  "showPlaceholders": false,
+  "placeholderText": "To be confirmed",
+  "contact": {
+    "phoneDisplay": "+91 98901 91919",
+    "phoneHref": "tel:+919890191919",
+    "whatsappHref": "https://wa.me/919890191919",
+    "email": "[PLACEHOLDER: business email]",
+    "address": "[PLACEHOLDER: showroom address]",
+    "hours": "[PLACEHOLDER: opening hours]",
+    "mapEmbedUrl": ""
+  },
+  "enquiry": {
+    "endpoint": "",
+    "note": "Leave endpoint empty to send enquiries through WhatsApp. Set PUBLIC_ENQUIRY_ENDPOINT to a serverless URL to email them instead (see README)."
+  },
+  "cta": {
+    "samples": "Order samples",
+    "quote": "Request a quote",
+    "whatsapp": "WhatsApp us"
+  },
+  "nav": [
+    {
+      "label": "Collections",
+      "href": "/collections/",
+      "texture": "/assets/materials/wooden-flooring-sm.webp"
+    },
+    {
+      "label": "Brick Cladding",
+      "href": "/collections/brick-cladding/",
+      "texture": "/assets/bricks/brick-rusty-cbk-21.webp"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects/",
+      "texture": "/assets/materials/fluted-wall-panels-sm.webp"
+    },
+    {
+      "label": "About",
+      "href": "/about/",
+      "texture": "/assets/materials/upholstery-fabric-sm.webp"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "texture": "/assets/materials/italian-mattress-sm.webp"
+    }
+  ],
+  "industries": [
+    "Luxury residences",
+    "Villas and apartments",
+    "Offices",
+    "Hospitality",
+    "Restaurants and retail",
+    "Educational and sports facilities"
+  ],
+  "process": [
+    {
+      "name": "Discovery",
+      "line": "We start with the room, the light it gets and the people who use it."
+    },
+    {
+      "name": "Consultation",
+      "line": "A conversation about finish, tone and how the surface will age."
+    },
+    {
+      "name": "Material selection",
+      "line": "Samples in hand. You compare grain, weave and edge in your own light."
+    },
+    {
+      "name": "Project planning",
+      "line": "Quantities, sequence and timelines, agreed before anything is ordered."
+    },
+    {
+      "name": "Delivery and installation",
+      "line": "Materials arrive when the site is ready for them."
+    }
+  ],
+  "home": {
+    "heroLines": [
+      "Every surface has a light it looks best in."
+    ],
+    "heroSub": "Floors, walls, fabrics and facades, sourced across the world since 2011.",
+    "introTitle": "A library you can *touch*.",
+    "introBody": "Home Decor keeps a working library of floors, walls, fabrics and facades. Each one is a specimen: you can lift it, turn it to the window and see how its grain catches the light. We have been doing this since 2011, for architects, designers, builders and the people who live in the rooms.",
+    "shadeLabTitle": "Sixteen shades. Hold the sample. *Then* decide.",
+    "atlasTitle": "The *shelf*",
+    "atlasIntro": "Sixteen materials, each kept as a specimen. Open one to study it.",
+    "roomTitle": "One room, *layer* by layer.",
+    "processTitle": "From a first conversation to the *last* board laid."
+  },
+  "credit": {
+    "label": "Site by Krasis",
+    "href": "https://krasis.in"
+  },
+  "analytics": {
+    "plausibleDomain": "",
+    "ga4Id": "",
+    "note": "Fill one or both to enable tracking. Events: enquiry_submit, whatsapp_click, phone_click, shade_selected, sample_request."
+  }
+}

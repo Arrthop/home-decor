@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Ph from '../components/Ph.astro';
+import { brick } from '../lib/content';
+---
+<Base title="Terms" description="Terms of use for the Home Decor website." crumbs={[{ name: 'Terms', href: '/terms/' }]}>
+  <section class="room section" style="padding-top:calc(var(--space-xl) + 2rem)">
+    <div class="wrap body" style="max-width:44rem">
+      <p class="label label--brass">Terms</p>
+      <h1 class="t-3" style="margin-block:1rem 2rem">Terms of use</h1>
+      <p>These terms cover your use of homedecorco.in. They should be reviewed by your legal adviser before launch.</p>
+      <h2 class="t-1" style="margin-block:2rem 0.6rem">Images and colour</h2>
+      <p>{brick.honesty.long}</p>
+      <h2 class="t-1" style="margin-block:2rem 0.6rem">Information on this site</h2>
+      <p>Specifications not shown on this site are confirmed in writing with each quote. Prices, availability and lead times are confirmed at the time of order.</p>
+      <h2 class="t-1" style="margin-block:2rem 0.6rem">Orders</h2>
+      <p>Orders are governed by the terms in your quote and invoice: <Ph value="[PLACEHOLDER: order terms, payment and returns]" /></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Ph from '../../components/Ph.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import { projects, categoryBySlug, shown, isPlaceholder, type Project } from '../../lib/content';
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const title = isPlaceholder(p.title) ? `${p.sector}, case study` : p.title;
+void shown;
+---
+<Base title={title} og="projects" description={`${title}: Home Decor materials in ${p.sector.toLowerCase()}.`} crumbs={[{ name: 'Projects', href: '/projects/' }, { name: title, href: `/projects/${p.slug}/` }]}>
+  <section class="room section" style="padding-top:calc(var(--space-xl) + 2rem)" aria-labelledby="p-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--brass">{p.sector}</p>
+        <h1 id="p-title" class="t-4" data-reveal="lines">{title}</h1>
+      </div>
+      <Plate src={p.cover} alt={p.coverAlt} caption={`<b>Plate 01</b>, ${p.sector}`} ratio="16 / 9" width={1600} height={900} />
+      <div class="editorial" style="margin-top:var(--space-l)">
+        <dl class="ed-c" style="display:grid;gap:1rem">
+          <div><dt class="label">Location</dt><dd><Ph value={p.location} /></dd></div>
+          <div><dt class="label">Year</dt><dd><Ph value={p.year} /></dd></div>
+          <div><dt class="label">Materials</dt><dd>{p.materials.map((m, i) => <>{i > 0 && ', '}<a href={`/collections/${m}/`} style="text-decoration:underline;text-decoration-color:var(--aged-brass)">{categoryBySlug(m)?.name}</a></>)}</dd></div>
+        </dl>
+        <div class="ed-d lede"><Ph value={p.summary} /></div>
+      </div>
+    </div>
+  </section>
+  <ClosingCta />
+</Base>

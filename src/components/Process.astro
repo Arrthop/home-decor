@@ -1,0 +1,23 @@
+---
+import { site, emphasise } from '../lib/content';
+---
+<section class="room room--layered section" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label label--brass">Process</p>
+      <h2 id="process-title" data-reveal="lines" set:html={emphasise(site.home.processTitle)} />
+    </div>
+    <div class="process" data-process>
+      <span class="process__rail" aria-hidden="true"><span class="process__rail-fill"></span></span>
+      <ol class="process__list">
+      {site.process.map((s, i) => (
+        <li class="process__step">
+          <p class="label label--brass">Step {i + 1}</p>
+          <h3>{s.name}</h3>
+          <p class="muted">{s.line}</p>
+        </li>
+      ))}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories, groups, plateNo } from '../../lib/content';
+const filters = [['all', 'All'], ...Object.entries(groups)] as [string, string][];
+---
+<Base title="Collections" og="collections" description="Sixteen materials kept as specimens: brick cladding, wooden flooring, fluted panels, curtains, fabrics, wallpapers, blinds, carpets, cladding, decking, louvers, stair, gym, sports and SPC flooring." crumbs={[{ name: 'Collections', href: '/collections/' }]}>
+  <section class="room section" data-index aria-labelledby="index-title" style="padding-top:calc(var(--space-xl) + 2rem)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--brass">The library</p>
+        <h1 id="index-title" class="t-4" data-reveal="lines">Sixteen materials, kept as <em>specimens</em>.</h1>
+      </div>
+      <fieldset class="filters seg" data-filter>
+        <legend class="visually-hidden">Filter by group</legend>
+        {filters.map(([v, l], i) => <label><input type="radio" name="group" value={v} checked={i === 0} /><span>{l}</span></label>)}
+        <span class="label" data-count aria-live="polite" style="align-self:center;margin-left:1rem">{categories.length} materials</span>
+      </fieldset>
+      <ul class="index-list">
+        {categories.map((c, i) => (
+          <li class="index-row" data-group={c.group} data-preview={c.group === 'brick' ? `${c.texture}.webp` : `${c.texture}-sm.webp`}>
+            <a href={`/collections/${c.slug}/`} data-cursor="View">
+              <span class="index-row__no">{plateNo(i).replace('Plate ', '')}</span>
+              <span class="index-row__name">{c.name}{c.flagship && <span class="label" style="color:var(--clay);margin-left:0.8rem;vertical-align:middle">New</span>}</span>
+              <span class="index-row__group label">{groups[c.group]}</span>
+              <img class="index-row__thumb" src={c.group === 'brick' ? `${c.texture}.webp` : `${c.texture}-sm.webp`} alt="" width="160" height="210" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="preview-float" aria-hidden="true"></div>
+  </section>
+</Base>

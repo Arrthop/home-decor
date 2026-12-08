@@ -1,0 +1,6 @@
+---
+import { isPlaceholder, shown } from '../lib/content';
+interface Props { value: string }
+const { value } = Astro.props;
+---
+{isPlaceholder(value) ? <span class="ph" data-placeholder={value}>{shown(value)}</span> : <Fragment set:html={value} />}

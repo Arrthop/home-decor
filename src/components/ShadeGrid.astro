@@ -1,0 +1,33 @@
+---
+import type { Shade } from '../lib/content';
+import { brick } from '../lib/content';
+interface Props { list: Shade[]; startPlate?: number; seriesName: string }
+const { list, startPlate = 1, seriesName } = Astro.props;
+---
+<ul class="shade-grid">
+  {list.map((s, i) => (
+    <li class="shade" id={s.id} data-reveal="fade">
+      <div class="shade__img">
+        <picture>
+          <source srcset={`${s.texture}.avif`} type="image/avif" />
+          <img src={`${s.texture}.webp`} alt={`${s.code}, ${s.name}: ${seriesName} brick slip swatch`} width="900" height="267" loading="lazy" decoding="async" data-loupe={`${s.texture}.webp`} />
+        </picture>
+      </div>
+      <div class="shade__head">
+        <span class="shade__code">{s.code}</span>
+        <span class="label">{s.name}</span>
+      </div>
+      <p class="caption">Plate {String(startPlate + i).padStart(2, '0')}, {seriesName} Brick, {s.code}, 230 x 60 mm, 4 mm</p>
+      {s.variants.length > 0 && (
+        <div class="shade__variants" aria-label="More photographs of this shade">
+          {s.variants.map((v, j) => <img src={`${v}.webp`} alt={`${s.code}, photograph ${j + 2}`} width="900" height="557" loading="lazy" decoding="async" data-loupe={`${v}.webp`} />)}
+        </div>
+      )}
+      <div class="cta-row">
+        <a class="cta" href={`/contact/?shades=${encodeURIComponent(s.code)}&intent=samples#enquiry`} data-track="sample_request">Order sample<span class="cta__arrow" aria-hidden="true"></span></a>
+        <a class="cta" href={`/collections/brick-cladding/?shade=${s.id}#shade-lab`}>Lay a wall<span class="cta__arrow" aria-hidden="true"></span></a>
+      </div>
+    </li>
+  ))}
+</ul>
+<p class="honesty" style="margin-top:var(--space-m)">{brick.honesty.long}</p>

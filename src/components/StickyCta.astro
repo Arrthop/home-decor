@@ -1,0 +1,11 @@
+---
+import { site } from '../lib/content';
+interface Props { material?: string; shades?: boolean }
+const { material = '' } = Astro.props;
+const q = material ? `material=${material}&` : '';
+---
+<nav class="sticky-cta" data-sticky-cta aria-label="Enquire">
+  <a class="cta" href={`/contact/?${q}intent=samples#enquiry`}>{site.cta.samples}</a>
+  <a class="cta" href={`/contact/?${q}intent=quote#enquiry`}>{site.cta.quote}</a>
+  <a class="cta" href={site.contact.whatsappHref} target="_blank" rel="noopener" data-track="whatsapp_click">{site.cta.whatsapp}</a>
+</nav>

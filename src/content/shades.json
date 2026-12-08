@@ -1,0 +1,213 @@
+[
+  {
+    "code": "CBK 01",
+    "id": "cbk-01",
+    "series": "plain",
+    "name": "Fired red",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#91422C",
+    "texture": "/assets/bricks/brick-plain-cbk-01",
+    "variants": [],
+    "atlasIndex": 0
+  },
+  {
+    "code": "CBK 03",
+    "id": "cbk-03",
+    "series": "plain",
+    "name": "Chalk",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#DEDED6",
+    "texture": "/assets/bricks/brick-plain-cbk-03",
+    "variants": [],
+    "atlasIndex": 1
+  },
+  {
+    "code": "CBK 04",
+    "id": "cbk-04",
+    "series": "plain",
+    "name": "Cocoa",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#89604F",
+    "texture": "/assets/bricks/brick-plain-cbk-04",
+    "variants": [],
+    "atlasIndex": 2
+  },
+  {
+    "code": "CBK 05",
+    "id": "cbk-05",
+    "series": "plain",
+    "name": "Sand dune",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#C0A087",
+    "texture": "/assets/bricks/brick-plain-cbk-05",
+    "variants": [],
+    "atlasIndex": 3
+  },
+  {
+    "code": "CBK 06",
+    "id": "cbk-06",
+    "series": "plain",
+    "name": "Ash grey",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#8E817D",
+    "texture": "/assets/bricks/brick-plain-cbk-06",
+    "variants": [],
+    "atlasIndex": 4
+  },
+  {
+    "code": "CBK 07",
+    "id": "cbk-07",
+    "series": "plain",
+    "name": "Pale stone",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#A49894",
+    "texture": "/assets/bricks/brick-plain-cbk-07",
+    "variants": [],
+    "atlasIndex": 5
+  },
+  {
+    "code": "CBK 08",
+    "id": "cbk-08",
+    "series": "plain",
+    "name": "Cream",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#EED8AE",
+    "texture": "/assets/bricks/brick-plain-cbk-08",
+    "variants": [],
+    "atlasIndex": 6
+  },
+  {
+    "code": "CBK 09",
+    "id": "cbk-09",
+    "series": "plain",
+    "name": "Ivory",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#E1D0B1",
+    "texture": "/assets/bricks/brick-plain-cbk-09",
+    "variants": [],
+    "atlasIndex": 7
+  },
+  {
+    "code": "CBK 10",
+    "id": "cbk-10",
+    "series": "plain",
+    "name": "Khaki",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#A2835F",
+    "texture": "/assets/bricks/brick-plain-cbk-10",
+    "variants": [],
+    "atlasIndex": 8
+  },
+  {
+    "code": "CBK 11",
+    "id": "cbk-11",
+    "series": "plain",
+    "name": "Honey",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#CEA57F",
+    "texture": "/assets/bricks/brick-plain-cbk-11",
+    "variants": [],
+    "atlasIndex": 9
+  },
+  {
+    "code": "CBK 12",
+    "id": "cbk-12",
+    "series": "plain",
+    "name": "Terracotta",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#D38260",
+    "texture": "/assets/bricks/brick-plain-cbk-12",
+    "variants": [
+      "/assets/bricks/brick-plain-cbk-12-b",
+      "/assets/bricks/brick-plain-cbk-12-c"
+    ],
+    "atlasIndex": 10
+  },
+  {
+    "code": "CBK 18",
+    "id": "cbk-18",
+    "series": "rusty",
+    "name": "Ochre speckle",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#C2AF7E",
+    "texture": "/assets/bricks/brick-rusty-cbk-18",
+    "variants": [
+      "/assets/bricks/brick-rusty-cbk-18-b",
+      "/assets/bricks/brick-rusty-cbk-18-c"
+    ],
+    "atlasIndex": 11
+  },
+  {
+    "code": "CBK 19",
+    "id": "cbk-19",
+    "series": "rusty",
+    "name": "Weathered taupe",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#978677",
+    "texture": "/assets/bricks/brick-rusty-cbk-19",
+    "variants": [
+      "/assets/bricks/brick-rusty-cbk-19-b",
+      "/assets/bricks/brick-rusty-cbk-19-c"
+    ],
+    "atlasIndex": 12
+  },
+  {
+    "code": "CBK 20",
+    "id": "cbk-20",
+    "series": "rusty",
+    "name": "Smoked blush",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#C2AFA7",
+    "texture": "/assets/bricks/brick-rusty-cbk-20",
+    "variants": [
+      "/assets/bricks/brick-rusty-cbk-20-b",
+      "/assets/bricks/brick-rusty-cbk-20-c"
+    ],
+    "atlasIndex": 13
+  },
+  {
+    "code": "CBK 21",
+    "id": "cbk-21",
+    "series": "rusty",
+    "name": "Rust",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#9B6B59",
+    "texture": "/assets/bricks/brick-rusty-cbk-21",
+    "variants": [
+      "/assets/bricks/brick-rusty-cbk-21-b",
+      "/assets/bricks/brick-rusty-cbk-21-c",
+      "/assets/bricks/brick-rusty-cbk-21-d"
+    ],
+    "atlasIndex": 14
+  },
+  {
+    "code": "CBK 22",
+    "id": "cbk-22",
+    "series": "rusty",
+    "name": "Charcoal",
+    "size": "230 x 60 mm",
+    "thicknessMm": 4,
+    "hex": "#6C6764",
+    "texture": "/assets/bricks/brick-rusty-cbk-22",
+    "variants": [
+      "/assets/bricks/brick-rusty-cbk-22-b",
+      "/assets/bricks/brick-rusty-cbk-22-c"
+    ],
+    "atlasIndex": 15
+  }
+]

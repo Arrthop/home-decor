@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+---
+<Base title="Page not found" description="This page is not in the library.">
+  <section class="room room--gallery">
+    <div class="wrap empty-shelf">
+      <p class="label label--brass">404</p>
+      <h1 class="t-4" data-reveal="lines">This shelf is <em>empty</em>.</h1>
+      <p class="lede muted">The page you were looking for has moved or never existed.</p>
+      <div class="cta-row"><Cta href="/">Back to the library</Cta><Cta href="/collections/">All collections</Cta></div>
+    </div>
+  </section>
+</Base>

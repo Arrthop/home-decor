@@ -1,0 +1,630 @@
+{
+  "groups": {
+    "brick": "New",
+    "interior": "Interior",
+    "exterior": "Exterior",
+    "stairs": "Stairs and sport"
+  },
+  "items": [
+    {
+      "slug": "brick-cladding",
+      "name": "Brick Cladding",
+      "group": "brick",
+      "tint": "#A8563B",
+      "light": -50,
+      "texture": "/assets/bricks/brick-rusty-cbk-21",
+      "photo": "/assets/plates/plate-plain-facade-windows-1600.webp",
+      "line": "Real brick character at 4 mm. Sixteen shades in two series.",
+      "story": "",
+      "specs": [
+        {
+          "label": "Series",
+          "value": "Plain (11 shades), Rusty (5 shades)"
+        },
+        {
+          "label": "Size",
+          "value": "230 x 60 mm"
+        },
+        {
+          "label": "Thickness",
+          "value": "4 mm"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Restaurants and retail",
+        "Hospitality"
+      ],
+      "related": [
+        "fluted-wall-panels",
+        "wooden-cladding",
+        "wallpapers"
+      ],
+      "flagship": true
+    },
+    {
+      "slug": "wooden-flooring",
+      "name": "Wooden flooring",
+      "group": "interior",
+      "tint": "#5C3D24",
+      "light": -35,
+      "texture": "/assets/materials/wooden-flooring",
+      "photo": null,
+      "line": "Long boards, open grain, a warmth underfoot that no print can copy.",
+      "story": "Wood moves with the seasons and darkens slowly in the sun. We keep boards in several species and finishes so you can see how each one takes the light from your windows.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Villas and apartments",
+        "Hospitality"
+      ],
+      "related": [
+        "stair-treads-and-risers",
+        "wall-to-wall-carpets",
+        "spc-flooring"
+      ]
+    },
+    {
+      "slug": "fluted-wall-panels",
+      "name": "Fluted wall panels",
+      "group": "interior",
+      "tint": "#6E5238",
+      "light": -70,
+      "texture": "/assets/materials/fluted-wall-panels",
+      "photo": "/assets/photos/fluted-wall-panels.webp",
+      "line": "Vertical ribs that turn a flat wall into a study of shadow.",
+      "story": "Each flute catches light on one edge and holds shadow on the other. As the sun moves, the wall changes with it.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Offices",
+        "Hospitality"
+      ],
+      "related": [
+        "wallpapers",
+        "wooden-cladding",
+        "brick-cladding"
+      ]
+    },
+    {
+      "slug": "curtains-and-sheers",
+      "name": "Curtains and sheers",
+      "group": "interior",
+      "tint": "#B9A88C",
+      "light": -10,
+      "texture": "/assets/materials/curtains-and-sheers",
+      "photo": "/assets/photos/curtains-sheers.webp",
+      "line": "Weight and translucence, hung together.",
+      "story": "A heavy curtain frames the window; a sheer behind it softens the daylight into something you can sit in. We hold both in a range of weaves and weights.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Hospitality",
+        "Villas and apartments"
+      ],
+      "related": [
+        "blinds",
+        "upholstery-fabric",
+        "wallpapers"
+      ]
+    },
+    {
+      "slug": "upholstery-fabric",
+      "name": "Upholstery fabric",
+      "group": "interior",
+      "tint": "#3E5550",
+      "light": -25,
+      "texture": "/assets/materials/upholstery-fabric",
+      "photo": null,
+      "line": "Weave you can read with your fingertips.",
+      "story": "Upholstery has to look right and wear well. We keep fabrics you can rub, fold and hold against the timber they will sit beside.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Hospitality",
+        "Offices"
+      ],
+      "related": [
+        "curtains-and-sheers",
+        "italian-mattress",
+        "wall-to-wall-carpets"
+      ]
+    },
+    {
+      "slug": "italian-mattress",
+      "name": "Italian mattress",
+      "group": "interior",
+      "tint": "#C9C2B4",
+      "light": -40,
+      "texture": "/assets/materials/italian-mattress",
+      "photo": "/assets/photos/italian-mattress.webp",
+      "line": "Quilted, layered, quiet.",
+      "story": "The mattress is the one surface you spend a third of your life on. Come and lie on one before you choose.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Hospitality",
+        "Villas and apartments"
+      ],
+      "related": [
+        "upholstery-fabric",
+        "curtains-and-sheers",
+        "wall-to-wall-carpets"
+      ]
+    },
+    {
+      "slug": "wallpapers",
+      "name": "Wallpapers",
+      "group": "interior",
+      "tint": "#B8A57C",
+      "light": -55,
+      "texture": "/assets/materials/wallpapers",
+      "photo": "/assets/photos/wall-papers.webp",
+      "line": "Pattern, texture and tone, by the roll.",
+      "story": "Some papers are printed; others are embossed or woven so the pattern has depth. Seen at an angle, the difference is obvious.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Hospitality",
+        "Restaurants and retail"
+      ],
+      "related": [
+        "fluted-wall-panels",
+        "curtains-and-sheers",
+        "brick-cladding"
+      ]
+    },
+    {
+      "slug": "blinds",
+      "name": "Blinds",
+      "group": "interior",
+      "tint": "#A28A64",
+      "light": -80,
+      "texture": "/assets/materials/blinds",
+      "photo": "/assets/photos/blinds.webp",
+      "line": "Slats that measure out the daylight.",
+      "story": "Tilt a slat a few degrees and the room changes. Blinds give you that control, in timber, fabric and metal.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Offices",
+        "Luxury residences",
+        "Educational and sports facilities"
+      ],
+      "related": [
+        "curtains-and-sheers",
+        "wooden-louvers",
+        "fluted-wall-panels"
+      ]
+    },
+    {
+      "slug": "wall-to-wall-carpets",
+      "name": "Wall-to-wall carpets",
+      "group": "interior",
+      "tint": "#5E504B",
+      "light": -20,
+      "texture": "/assets/materials/wall-to-wall-carpets",
+      "photo": null,
+      "line": "Soft from edge to edge.",
+      "story": "Fitted carpet changes how a room sounds as much as how it feels. Loop, cut and textured piles are all in the library.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Hospitality",
+        "Offices",
+        "Luxury residences"
+      ],
+      "related": [
+        "wooden-flooring",
+        "upholstery-fabric",
+        "gym-flooring"
+      ]
+    },
+    {
+      "slug": "wooden-cladding",
+      "name": "Wooden cladding",
+      "group": "exterior",
+      "tint": "#5A3C26",
+      "light": -60,
+      "texture": "/assets/materials/wooden-cladding",
+      "photo": null,
+      "line": "Timber for the outside of a building.",
+      "story": "Cladding is the first thing a visitor touches. Boards weather over time, and the grain becomes more pronounced as they do.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Villas and apartments",
+        "Hospitality",
+        "Restaurants and retail"
+      ],
+      "related": [
+        "wooden-louvers",
+        "wooden-deck-flooring",
+        "brick-cladding"
+      ]
+    },
+    {
+      "slug": "wooden-deck-flooring",
+      "name": "Wooden deck flooring",
+      "group": "exterior",
+      "tint": "#6B4C34",
+      "light": -45,
+      "texture": "/assets/materials/wooden-deck-flooring",
+      "photo": null,
+      "line": "Boards for terraces, pool edges and gardens.",
+      "story": "A deck has to deal with sun, rain and bare feet. We help you choose boards and spacing for where yours will sit.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Villas and apartments",
+        "Hospitality",
+        "Luxury residences"
+      ],
+      "related": [
+        "wooden-cladding",
+        "wooden-louvers",
+        "wooden-flooring"
+      ]
+    },
+    {
+      "slug": "wooden-louvers",
+      "name": "Wooden louvers",
+      "group": "exterior",
+      "tint": "#4A3424",
+      "light": -75,
+      "texture": "/assets/materials/wooden-louvers",
+      "photo": null,
+      "line": "Rhythm, shade and privacy on a facade.",
+      "story": "Louvers break strong sun into bands of light and shadow. Their spacing and depth decide how much of the view you keep.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Offices",
+        "Hospitality",
+        "Villas and apartments"
+      ],
+      "related": [
+        "wooden-cladding",
+        "blinds",
+        "fluted-wall-panels"
+      ]
+    },
+    {
+      "slug": "stair-treads-and-risers",
+      "name": "Stair treads and risers",
+      "group": "stairs",
+      "tint": "#57391F",
+      "light": -30,
+      "texture": "/assets/materials/stair-treads-and-risers",
+      "photo": null,
+      "line": "The surface you climb every day.",
+      "story": "Treads take more wear than any other floor in the house. Risers carry the eye upward. We match both to the floors they join.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Luxury residences",
+        "Villas and apartments",
+        "Offices"
+      ],
+      "related": [
+        "wooden-flooring",
+        "spc-flooring",
+        "wall-to-wall-carpets"
+      ]
+    },
+    {
+      "slug": "gym-flooring",
+      "name": "Gym flooring",
+      "group": "stairs",
+      "tint": "#2A2C2C",
+      "light": -20,
+      "texture": "/assets/materials/gym-flooring",
+      "photo": null,
+      "line": "Resilient underfoot, quiet under weight.",
+      "story": "Gym floors take dropped weights and constant movement. We keep resilient surfaces in tile and roll form for home and commercial gyms.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Educational and sports facilities",
+        "Luxury residences",
+        "Hospitality"
+      ],
+      "related": [
+        "sports-flooring",
+        "spc-flooring",
+        "wall-to-wall-carpets"
+      ]
+    },
+    {
+      "slug": "sports-flooring",
+      "name": "Sports flooring",
+      "group": "stairs",
+      "tint": "#A97A48",
+      "light": -40,
+      "texture": "/assets/materials/sports-flooring",
+      "photo": null,
+      "line": "Courts and halls, marked and ready for play.",
+      "story": "A sports floor has to give the right bounce and the right grip. We can show you surfaces for indoor courts, studios and halls.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Educational and sports facilities",
+        "Hospitality"
+      ],
+      "related": [
+        "gym-flooring",
+        "wooden-flooring",
+        "spc-flooring"
+      ]
+    },
+    {
+      "slug": "spc-flooring",
+      "name": "SPC flooring",
+      "group": "stairs",
+      "tint": "#9C978C",
+      "light": -35,
+      "texture": "/assets/materials/spc-flooring",
+      "photo": null,
+      "line": "Rigid planks and tiles with a stone or timber face.",
+      "story": "SPC flooring gives the look of timber or stone in a rigid plank. Lay a few side by side to see how the pattern repeats.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "[PLACEHOLDER: formats and sizes]"
+        },
+        {
+          "label": "Finish",
+          "value": "[PLACEHOLDER: finishes available]"
+        },
+        {
+          "label": "Installation",
+          "value": "[PLACEHOLDER: installation method]"
+        },
+        {
+          "label": "Care",
+          "value": "[PLACEHOLDER: care and maintenance]"
+        }
+      ],
+      "uses": [
+        "Offices",
+        "Restaurants and retail",
+        "Villas and apartments"
+      ],
+      "related": [
+        "wooden-flooring",
+        "stair-treads-and-risers",
+        "gym-flooring"
+      ]
+    }
+  ]
+}

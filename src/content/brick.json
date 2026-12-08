@@ -1,0 +1,55 @@
+{
+  "name": "Brick Cladding",
+  "slug": "brick-cladding",
+  "series": [
+    {
+      "id": "plain",
+      "name": "Plain",
+      "line": "Even tones, open pits, a clean face. Eleven shades from chalk to fired red.",
+      "plate": "/assets/plates/plate-plain-living-room",
+      "plateAlt": "Living room with a full wall of red plain brick cladding behind a dark sideboard and a yellow armchair"
+    },
+    {
+      "id": "rusty",
+      "name": "Rusty",
+      "line": "Speckled, clouded, weathered. Five shades that look like they have stood in the rain.",
+      "plate": "/assets/plates/plate-rusty-lounge",
+      "plateAlt": "Lounge with a pale rusty brick wall behind a brown leather sofa and a tripod floor lamp"
+    }
+  ],
+  "size": "230 x 60 mm",
+  "thickness": "4 mm",
+  "benefits": [
+    { "id": "green", "title": "100% Green Product", "line": "Listed in the catalogue as a fully green product." },
+    { "id": "thin", "title": "4 mm Brick Thickness", "line": "Four millimetres from face to back." },
+    { "id": "light", "title": "Light Weight and Flexible", "line": "Thin enough to carry easily and bend gently." },
+    { "id": "custom", "title": "Available in Custom Shades", "line": "Beyond the sixteen, shades can be made to order." },
+    { "id": "weather", "title": "Weather Proof", "line": "Made for walls that face the weather." },
+    { "id": "wash", "title": "Washable", "line": "The face can be washed clean." },
+    { "id": "apply", "title": "Easy Application", "line": "Straightforward to apply to a prepared wall." },
+    { "id": "lasting", "title": "Long Lasting", "line": "Made to stay on the wall for the long term." }
+  ],
+  "honesty": {
+    "short": "Photographs are a guide. Hold a physical sample before you order.",
+    "long": "The photographs here are a guide, not a promise. Each brick varies a little in colour, texture, size and thickness, and that variation is what makes a wall look built rather than printed. Please hold the physical samples in your own light before you confirm an order."
+  },
+  "unknowns": {
+    "price": "[PLACEHOLDER: price per m2]",
+    "coverage": "[PLACEHOLDER: coverage per box / m2]",
+    "weight": "[PLACEHOLDER: weight per m2]",
+    "fireRating": "[PLACEHOLDER: fire rating]",
+    "warranty": "[PLACEHOLDER: warranty]",
+    "installMethod": "[PLACEHOLDER: installation method and adhesive]",
+    "moq": "[PLACEHOLDER: minimum order quantity]"
+  },
+  "faq": [
+    { "q": "What size is each brick?", "a": "Every shade in both series is 230 x 60 mm." },
+    { "q": "How thick is it?", "a": "4 mm." },
+    { "q": "How many shades are there?", "a": "Sixteen: eleven in the Plain series (CBK 01 and CBK 03 to CBK 12) and five in the Rusty series (CBK 18 to CBK 22). Custom shades are also available." },
+    { "q": "Can it be used outside?", "a": "The catalogue lists it as weather proof." },
+    { "q": "How do I clean it?", "a": "It is washable." },
+    { "q": "Will my wall look exactly like the photographs?", "a": "No two bricks are identical. Colour, texture, size and thickness vary from piece to piece, so please check physical samples before confirming an order." },
+    { "q": "How is it installed?", "a": "[PLACEHOLDER: installation method and adhesive]" },
+    { "q": "How much does it cost?", "a": "[PLACEHOLDER: price per m2]" }
+  ]
+}

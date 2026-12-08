@@ -1,0 +1,7 @@
+---
+interface Props { href: string; solid?: boolean; track?: string; external?: boolean; class?: string; shades?: boolean }
+const { href, solid = false, track, external = false, class: cls } = Astro.props;
+---
+<a class:list={['cta', { 'cta--solid': solid }, cls]} href={href} data-track={track} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+  <slot /><span class="cta__arrow" aria-hidden="true"></span>
+</a>

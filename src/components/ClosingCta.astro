@@ -1,0 +1,20 @@
+---
+import { site } from '../lib/content';
+import Cta from './Cta.astro';
+interface Props { title?: string; material?: string }
+const { title = 'Hold the sample in your own light.', material = '' } = Astro.props;
+const q = material ? `material=${material}&` : '';
+---
+<section class="room room--stone section--tight" aria-label="Enquire">
+  <div class="wrap editorial">
+    <h2 class="ed-a t-3" data-reveal="lines">{title}</h2>
+    <div class="ed-b" style="display:grid;gap:1.2rem;align-content:end">
+      <p class="muted">Samples are sent before any order is confirmed. Tell us what you are working on and we will put the right ones together.</p>
+      <div class="cta-row">
+        <Cta href={`/contact/?${q}intent=samples#enquiry`} solid>{site.cta.samples}</Cta>
+        <Cta href={`/contact/?${q}intent=quote#enquiry`}>{site.cta.quote}</Cta>
+        <Cta href={site.contact.whatsappHref} external track="whatsapp_click">{site.cta.whatsapp}</Cta>
+      </div>
+    </div>
+  </div>
+</section>

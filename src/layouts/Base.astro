@@ -1,0 +1,115 @@
+---
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/300-italic.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import display300 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2?url';
+import sansVar from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Drawer from '../components/Drawer.astro';
+import Footer from '../components/Footer.astro';
+import { site, isPlaceholder } from '../lib/content';
+
+interface Props {
+  title: string;
+  description: string;
+  og?: string;
+  jsonLd?: Record<string, unknown>[];
+  preloadImages?: { href: string; type: string; media?: string }[];
+  crumbs?: { name: string; href: string }[];
+}
+const { title, description, og = 'home', jsonLd = [], preloadImages = [], crumbs } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.domain).href;
+const fullTitle = title === site.name ? `${site.name} | Surfaces and materials since 2011` : `${title} | ${site.name}`;
+const ogImage = new URL(`/assets/og/${og}.jpg`, site.domain).href;
+
+const business: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${site.domain}/#business`,
+  name: site.name,
+  url: site.domain,
+  telephone: '+919890191919',
+  foundingDate: String(site.established),
+  description: site.positioning,
+  image: new URL('/assets/og/home.jpg', site.domain).href,
+};
+if (!isPlaceholder(site.contact.address)) business.address = site.contact.address;
+if (!isPlaceholder(site.contact.email)) business.email = site.contact.email;
+const graph: Record<string, unknown>[] = [business, ...jsonLd];
+if (crumbs) {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site.domain).href,
+    })),
+  });
+}
+const { plausibleDomain, ga4Id } = site.analytics;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0E1A16" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/brand/mark-180.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={display300} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansVar} as="font" type="font/woff2" crossorigin />
+    {preloadImages.map((p) => <link rel="preload" as="image" href={p.href} type={p.type} media={p.media} fetchpriority="high" />)}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, s = window.sessionStorage;
+        d.classList.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+        try {
+          if (!s.getItem('hd-visited')) d.classList.add('first-visit');
+          if (s.getItem('hd-shutter')) d.classList.add('arriving');
+        } catch (e) {}
+      })();
+    </script>
+    {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+    {plausibleDomain && <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>}
+    {ga4Id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>}
+    {ga4Id && <script is:inline define:vars={{ ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',ga4Id);</script>}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <img src="/assets/brand/logo-brass-640.webp" alt="" width="636" height="237" style="width:min(56vw,260px);height:auto;margin-inline:auto" />
+        <p class="preloader__line">Bringing the samples into the light.</p>
+        <div class="preloader__track"><div class="preloader__bar"></div></div>
+        <p class="preloader__pct"><span data-pct>Loading</span></p>
+      </div>
+    </div>
+    <div class="shutter" aria-hidden="true"></div>
+    <Header />
+    <Drawer />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <div class="loupe" aria-hidden="true"><span class="loupe__label"></span></div>
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

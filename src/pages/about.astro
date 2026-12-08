@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Plate from '../components/Plate.astro';
+import Process from '../components/Process.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { site } from '../lib/content';
+// Six origins (count supplied by Home Decor); names are added in content when confirmed.
+const origins = [[60, 120], [150, 60], [330, 70], [420, 140], [380, 250], [110, 250]];
+---
+<Base title="About" og="about" description="Home Decor has sourced surfaces and materials since 2011, from six countries, for architects, interior designers, builders and homeowners." crumbs={[{ name: 'About', href: '/about/' }]}>
+  <section class="room section" style="padding-top:calc(var(--space-xl) + 2rem)" aria-labelledby="about-title">
+    <div class="wrap editorial">
+      <div class="ed-a" style="display:grid;gap:1.6rem">
+        <p class="label label--brass">Since {site.established}</p>
+        <h1 id="about-title" class="t-4" data-reveal="lines">We started with a <em>shelf</em> of samples.</h1>
+        <div class="body lede">
+          <p>Home Decor began in 2011 with a simple idea: people choose surfaces better when they can hold them. A photograph tells you the colour. A sample tells you the weight, the grain, the edge and how it changes at five in the evening.</p>
+          <p>That shelf has grown into a library of sixteen materials, from wooden floors and fabrics to facades and our newest collection, Brick Cladding.</p>
+        </div>
+      </div>
+      <div class="ed-b ed-offset">
+        <Plate base="/assets/plates/plate-plain-apartments-1600" alt="Red brick apartment building with green planting in front" caption="<b>Plate 01</b>, Plain series, apartments" ratio="4 / 5" width={1600} height={1143} />
+      </div>
+    </div>
+  </section>
+
+  <section class="room room--gallery section" aria-labelledby="sourcing-title">
+    <div class="wrap editorial">
+      <div class="ed-c" style="display:grid;gap:1.4rem">
+        <p class="label label--brass">Sourcing</p>
+        <h2 id="sourcing-title" class="t-3" data-reveal="lines">Six countries. <em>One</em> standard.</h2>
+        <p class="lede muted">We bring materials in from six countries, and every one of them has to pass the same test: does it look as good in the room as it did on the shelf? If we would not put it in our own home, it does not go into the library.</p>
+      </div>
+      <figure class="ed-d" aria-label="Six sourcing routes converging on Home Decor">
+        <svg class="routes" viewBox="0 0 480 320" data-draw-svg aria-hidden="true">
+          {origins.map(([x, y]) => <path d={`M${x} ${y} Q${(x + 240) / 2} ${Math.min(y, 160) - 60} 240 170`} />)}
+          {origins.map(([x, y]) => <circle cx={x} cy={y} r="3" />)}
+          <circle cx="240" cy="170" r="6" /><circle cx="240" cy="170" r="16" fill="none" stroke="#B79A5B" stroke-width="0.6" />
+        </svg>
+        <figcaption class="caption" style="text-align:center">Six countries of origin. Ask us where a particular material comes from.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Process />
+  <ClosingCta title="Come and hold the samples." />
+</Base>

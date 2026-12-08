@@ -1,0 +1,29 @@
+---
+import { site } from '../lib/content';
+---
+<div class="drawer" id="site-drawer" data-drawer>
+  <div class="drawer__scrim" data-menu-close></div>
+  <nav class="drawer__panel" aria-label="Main" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__top">
+      <p class="label" id="drawer-title" style="color: var(--alabaster-muted)">The library</p>
+      <button type="button" class="menu-toggle" data-menu-close>Close</button>
+    </div>
+    <ul class="drawer__cards">
+      <li><a class="drawer-card" href="/" style="--i:0">
+        <span class="drawer-card__swatch" style="background-image:url(/assets/bricks/brick-plain-cbk-12.webp)" aria-hidden="true"></span>
+        <span class="drawer-card__name">Home</span><span class="label" style="color:var(--alabaster-muted)">01</span>
+      </a></li>
+      {site.nav.map((item, i) => (
+        <li><a class="drawer-card" href={item.href} style={`--i:${i + 1}`}>
+          <span class="drawer-card__swatch" style={`background-image:url(${item.texture})`} aria-hidden="true"></span>
+          <span class="drawer-card__name">{item.label}</span>
+          <span class="label" style="color:var(--alabaster-muted)">{String(i + 2).padStart(2, '0')}</span>
+        </a></li>
+      ))}
+    </ul>
+    <div class="drawer__foot">
+      <a href={site.contact.phoneHref} data-track="phone_click">{site.contact.phoneDisplay}</a>
+      <a href={site.contact.whatsappHref} data-track="whatsapp_click" rel="noopener" target="_blank">{site.cta.whatsapp}</a>
+    </div>
+  </nav>
+</div>

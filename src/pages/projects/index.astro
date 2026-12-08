@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Cta from '../../components/Cta.astro';
+import { projects, categoryBySlug, shown } from '../../lib/content';
+---
+<Base title="Projects" og="projects" description="Case studies of Home Decor materials in residences, hospitality and apartments." crumbs={[{ name: 'Projects', href: '/projects/' }]}>
+  <section class="room section" style="padding-top:calc(var(--space-xl) + 2rem)" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--brass">Projects</p>
+        <h1 id="projects-title" class="t-4" data-reveal="lines">Materials, <em>installed</em>.</h1>
+        <p class="lede muted">Case studies are being written up. Each shows the room, the materials chosen and why.</p>
+      </div>
+      <ul class="project-list">
+        {projects.map((p, i) => (
+          <li>
+            <a class="project-card" href={`/projects/${p.slug}/`} data-cursor="View">
+              <Plate src={p.cover} alt={p.coverAlt} caption={`<b>Plate ${String(i + 1).padStart(2, '0')}</b>, ${p.sector}`} width={1600} height={900} />
+              <div style="display:grid;gap:0.8rem">
+                <p class="label">{p.sector}</p>
+                <h2 class="t-3">{shown(p.title) === p.title ? p.title : `${p.sector}, case study`}</h2>
+                <p class="muted">{p.materials.map((m) => categoryBySlug(m)?.name).join(', ')}</p>
+                <span class="cta">Read the case study<span class="cta__arrow" aria-hidden="true"></span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
