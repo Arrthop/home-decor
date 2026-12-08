@@ -24,7 +24,8 @@ Date: 8 December 2026. Build: Astro 5, 29 static pages.
 - **Sixteen collections, not eighteen.** The brief says eighteen but lists sixteen. The site shows the sixteen listed.
 - **Shade names are descriptive** (for example "Fired red", "Ochre speckle"), written for the site. The product codes (CBK 01, 03–12, 18–22) match the product sheets.
 - **"25 premium products" is not used** on the new site: the brief forbids figures that can't be verified. "Six countries" appears once, as the business stated it.
-- **Collection imagery:** fifteen collections use generated textures until real photography is supplied (see `ASSET-MANIFEST.md`).
+- **Collection imagery:** fifteen collections use licensed Unsplash photographs that match each product, until Home Decor's own photography is supplied (see `ASSET-MANIFEST.md`).
+- **Removed on request:** project case studies, the specification tables on collection pages, and the separate brick-shades field on the enquiry form.
 - **Enquiry form:** GitHub Pages cannot run a server function, so the form opens WhatsApp with the enquiry written out. Email delivery needs a host that runs `functions/api/enquiry.ts`.
 
 ## Open placeholders (shown as "To be confirmed")
@@ -33,5 +34,3 @@ Date: 8 December 2026. Build: Astro 5, 29 static pages.
 | --- | --- |
 | `site.json` | Business email, showroom address, opening hours, map embed URL, analytics IDs |
 | `brick.json` | Price per m², weight per m², coverage per box, minimum order, warranty, fire rating, installation method and adhesive |
-| `categories.json` (each of 15 collections) | Formats and sizes, finishes, installation method, care and maintenance |
-| `projects.json` | Three project names, cities, years, briefs and photographs. No projects are shown as real until these are supplied |

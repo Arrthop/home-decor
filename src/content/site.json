@@ -27,7 +27,7 @@
     {
       "label": "Collections",
       "href": "/collections/",
-      "texture": "/assets/materials/wooden-flooring-sm.webp"
+      "texture": "/assets/photos/wooden-flooring-sm.webp"
     },
     {
       "label": "Brick Cladding",
@@ -35,19 +35,14 @@
       "texture": "/assets/bricks/brick-rusty-cbk-21.webp"
     },
     {
-      "label": "Projects",
-      "href": "/projects/",
-      "texture": "/assets/materials/fluted-wall-panels-sm.webp"
-    },
-    {
       "label": "About",
       "href": "/about/",
-      "texture": "/assets/materials/upholstery-fabric-sm.webp"
+      "texture": "/assets/photos/upholstery-fabric-sm.webp"
     },
     {
       "label": "Contact",
       "href": "/contact/",
-      "texture": "/assets/materials/italian-mattress-sm.webp"
+      "texture": "/assets/photos/italian-mattress-sm.webp"
     }
   ],
   "industries": [
@@ -90,7 +85,7 @@
     "shadeLabTitle": "Sixteen shades. Hold the sample. *Then* decide.",
     "atlasTitle": "The *shelf*",
     "atlasIntro": "Sixteen materials, each kept as a specimen. Open one to study it.",
-    "roomTitle": "One room, *layer* by layer.",
+    "roomTitle": "One room, *lit* one material at a time.",
     "processTitle": "From a first conversation to the *last* board laid."
   },
   "credit": {

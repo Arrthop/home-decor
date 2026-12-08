@@ -7,15 +7,12 @@ import Atlas from '../components/Atlas.astro';
 import RoomAssembly from '../components/RoomAssembly.astro';
 import Process from '../components/Process.astro';
 import ClosingCta from '../components/ClosingCta.astro';
-import { site, categories, groups, emphasise } from '../lib/content';
-const groupOrder = ['interior', 'exterior', 'stairs', 'brick'] as const;
-const groupTitle: Record<string, string> = { interior: 'Interiors', exterior: 'Exteriors', stairs: 'Stairs and sport', brick: 'New' };
-const thumb = (c: (typeof categories)[number]) => (c.group === 'brick' ? '/assets/walls/wall-mixed-1200.webp' : `${c.texture}-sm.webp`);
+import { site, emphasise } from '../lib/content';
 ---
 <Base
   title={`${site.name}, the material library`}
   description="Home Decor keeps a library of floors, walls, fabrics and facades for architects, designers, builders and homeowners: sixteen materials, sourced across the world since 2011."
-  preloadImages={[{ href: '/assets/brand/logo-alabaster-640.webp', type: 'image/webp' }]}
+  preloadImages={[{ href: '/assets/brand/logo-alabaster.webp', type: 'image/webp' }]}
 >
   <LibraryHero />
 
@@ -31,33 +28,12 @@ const thumb = (c: (typeof categories)[number]) => (c.group === 'brick' ? '/asset
         </div>
       </div>
       <div class="ed-b ed-offset">
-        <Plate src="/assets/photos/fluted-wall-panels.webp" alt="A living room wall finished in fluted panels" caption="<b>Plate 01</b>, Fluted wall panels" meta="Interiors" ratio="4 / 5" width={800} height={730} />
+        <Plate base="/assets/photos/fluted-wall-panels" alt="A slatted timber wall panel behind a yellow armchair" caption="<b>Plate 01</b>, Fluted wall panels" meta="Interiors" ratio="4 / 5" width={960} height={1280} />
       </div>
     </div>
   </section>
 
   <Atlas />
-
-  <section class="room room--stone section" aria-labelledby="groups-title">
-    <div class="wrap">
-      <div class="section-head" style="margin-bottom:var(--space-m)">
-        <p class="label label--brass">The library, by room</p>
-        <h2 id="groups-title" class="t-4" data-reveal="lines">Floors, walls, fabrics and <em>facades</em>.</h2>
-      </div>
-      <div class="groups">
-        {groupOrder.map((g) => (
-          <div class="group" data-reveal="fade">
-            <h3>{groupTitle[g] ?? groups[g]}</h3>
-            <ul>
-              {categories.filter((c) => c.group === g).map((c) => (
-                <li><a href={`/collections/${c.slug}/`}><span>{c.name}</span><img src={thumb(c)} alt="" width="42" height="42" loading="lazy" decoding="async" /></a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <RoomAssembly />
 

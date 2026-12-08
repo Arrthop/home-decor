@@ -2,7 +2,6 @@ import siteJson from '../content/site.json';
 import brickJson from '../content/brick.json';
 import categoriesJson from '../content/categories.json';
 import shadesJson from '../content/shades.json';
-import projectsJson from '../content/projects.json';
 
 export interface Shade {
   code: string;
@@ -16,7 +15,6 @@ export interface Shade {
   variants: string[];
   atlasIndex: number;
 }
-export interface Spec { label: string; value: string }
 export interface Category {
   slug: string;
   name: string;
@@ -25,24 +23,12 @@ export interface Category {
   light: number;
   texture: string;
   photo: string | null;
+  photoSize?: number[];
   line: string;
   story: string;
-  specs: Spec[];
   uses: string[];
   related: string[];
   flagship?: boolean;
-}
-export interface Project {
-  slug: string;
-  draft: boolean;
-  sector: string;
-  title: string;
-  location: string;
-  year: string;
-  materials: string[];
-  summary: string;
-  cover: string;
-  coverAlt: string;
 }
 
 export const site = siteJson;
@@ -50,7 +36,6 @@ export const brick = brickJson;
 export const groups = categoriesJson.groups as Record<Category['group'], string>;
 export const categories = categoriesJson.items as Category[];
 export const shades = shadesJson as Shade[];
-export const projects = (projectsJson.items as Project[]).filter((p) => !p.draft);
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
 export const categoryHref = (slug: string) => `/collections/${slug}/`;

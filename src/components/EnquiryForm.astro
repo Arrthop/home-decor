@@ -27,9 +27,8 @@ const roles = ['Architect', 'Interior designer', 'Builder or developer', 'Homeow
           {categories.map((c) => <option data-slug={c.slug} value={c.name}>{c.name}</option>)}
           <option value="Several materials">Several materials</option>
         </select><p class="field__error" id="e-interest"></p></div>
-      <div class="field" data-field="shades"><label for="f-shades">Brick shades <span class="muted">(optional)</span></label><input id="f-shades" name="shades" placeholder="e.g. CBK 01, CBK 21" aria-describedby="e-shades" /><p class="field__error" id="e-shades"></p></div>
     </div>
-    <div class="field" data-field="message"><label for="f-message">About the project</label><textarea id="f-message" name="message" required aria-describedby="e-message" placeholder="The room, the light it gets, quantities if you know them."></textarea><p class="field__error" id="e-message"></p></div>
+    <div class="field" data-field="message"><label for="f-message">About the project <span class="muted">(specify any products, shades or materials in specific)</span></label><textarea id="f-message" name="message" required aria-describedby="e-message" placeholder="The room, the light it gets, quantities if you know them."></textarea><p class="field__error" id="e-message"></p></div>
     <p class="honesty" id="enquiry-note">Photographs are a guide. We send physical samples before any order is confirmed.</p>
     <div class="cta-row">
       <button class="cta cta--solid" type="submit">Send enquiry<span class="cta__arrow" aria-hidden="true"></span></button>

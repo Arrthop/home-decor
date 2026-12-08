@@ -9,7 +9,9 @@ const MORTAR: Record<string, { rgb: [number, number, number]; joint: number }> =
   none: { rgb: [0.16, 0.14, 0.13], joint: 2.2 },
 };
 const BOND: Record<Bond, number> = { running: 0, stack: 1, mixed: 2 };
-const ROWS: Record<string, number> = { living: 24, cafe: 30, exterior: 36 };
+const ROWS: Record<string, number> = { close: 9, wall: 18, facade: 34 };
+// Height of the stage in metres at each distance: rows x 70 mm.
+const metres = (rows: number) => rows * 0.07;
 
 export default function shadeLab(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>('[data-lab-stage]')!;
@@ -29,13 +31,18 @@ export default function shadeLab(root: HTMLElement) {
 
   let wall: BrickWall | null = null;
   if (webglAvailable()) {
-    wall = new BrickWall(canvas, { mode: 'lab', rows: ROWS.living, atlas: atlasFor() });
+    wall = new BrickWall(canvas, { mode: 'lab', rows: ROWS.wall, atlas: atlasFor() });
     wall.ready.then(() => { canvas.style.opacity = '1'; fallback.style.opacity = '0'; });
     canvas.style.opacity = '0';
     canvas.style.transition = 'opacity 1.2s';
   } else {
     canvas.remove();
   }
+
+  const scale = root.querySelector<HTMLElement>('[data-scale]')!;
+  const setScale = (rows: number) => scale.style.setProperty('--w', `${(1 / metres(rows)) * stage.clientHeight}px`);
+  setScale(ROWS.wall);
+  new ResizeObserver(() => setScale(ROWS[(root.querySelector<HTMLInputElement>('[data-control="scene"] input:checked')!).value])).observe(stage);
 
   stage.addEventListener('pointermove', (e) => {
     const r = stage.getBoundingClientRect();
@@ -113,8 +120,8 @@ export default function shadeLab(root: HTMLElement) {
     wall?.set('uBond', BOND[input.value as Bond]);
   }));
   root.querySelectorAll<HTMLInputElement>('[data-control="scene"] input').forEach((input) => input.addEventListener('change', () => {
-    root.querySelectorAll('[data-scene]').forEach((g) => g.classList.toggle('is-on', (g as HTMLElement).dataset.scene === input.value));
     wall?.set('uRows', ROWS[input.value]);
+    setScale(ROWS[input.value]);
   }));
 
   order.addEventListener('click', () => track('sample_request', { shades: selected.map((id) => byId.get(id)!.code).join(',') }));

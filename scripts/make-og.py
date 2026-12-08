@@ -5,7 +5,7 @@ from PIL import Image, ImageEnhance
 W, H = 1200, 630
 OUT = 'public/assets/og'
 cats = json.load(open('src/content/categories.json'))['items']
-logo = Image.open('public/assets/brand/logo-alabaster-640.png').convert('RGBA')
+logo = Image.open('public/assets/brand/logo-alabaster.png').convert('RGBA')
 
 def cover(path):
     im = Image.open(path).convert('RGB')
@@ -34,7 +34,7 @@ def card(bg, name):
     bg.convert('RGB').save(f'{OUT}/{name}.jpg', quality=84, optimize=True)
 
 mixed = strips()
-for n in ['home', 'collections', 'about', 'contact', 'projects']:
+for n in ['home', 'collections', 'about', 'contact']:
     card(mixed, n)
 card(cover('public/assets/walls/wall-mixed-1200.webp'), 'brick-cladding')
 card(cover('public/assets/walls/wall-plain-1200.webp'), 'brick-plain')

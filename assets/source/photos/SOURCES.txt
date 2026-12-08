@@ -1,0 +1,19 @@
+Product photographs, downloaded from Unsplash (Unsplash License: free for commercial use, no attribution required).
+Replace with Home Decor's own photography when available, then run: python3 scripts/make-photos.py
+
+wooden-flooring.jpg  https://images.unsplash.com/photo-1585128792020-803d29415281
+fluted-wall-panels.jpg  https://images.unsplash.com/photo-1675528030415-dc82908eeb73
+curtains-and-sheers.jpg  https://images.unsplash.com/photo-1570427224050-b080ad19e3c4
+upholstery-fabric.jpg  https://images.unsplash.com/photo-1776186243368-50a3ed7cd200
+italian-mattress.jpg  https://images.unsplash.com/photo-1699942681763-d1da9f692489
+wallpapers.jpg  https://images.unsplash.com/photo-1780672824152-e671d2470d78
+blinds.jpg  https://images.unsplash.com/photo-1609534117141-ff9f20450902
+wall-to-wall-carpets.jpg  https://images.unsplash.com/photo-1635108197330-2f82e7f69111
+wooden-cladding.jpg  https://images.unsplash.com/photo-1639818019702-bba773c78923
+wooden-deck-flooring.jpg  https://images.unsplash.com/photo-1574120583586-de8847ae992c
+wooden-louvers.jpg  https://images.unsplash.com/photo-1772012454181-6eedf371b8ee
+stair-treads-and-risers.jpg  https://images.unsplash.com/photo-1591638212063-c2f69701a931
+gym-flooring.jpg  https://images.unsplash.com/photo-1646656130703-8f95eed6a79b
+sports-flooring.jpg  https://images.unsplash.com/photo-1768554630751-6448593749eb
+spc-flooring.jpg  https://images.unsplash.com/photo-1769736438943-3c57cbd02c22
+room-living.jpg  https://images.unsplash.com/photo-1724026502211-ff953e813194

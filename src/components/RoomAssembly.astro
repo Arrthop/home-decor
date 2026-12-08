@@ -1,31 +1,31 @@
 ---
+/** One real room. Scrolling lights each Home Decor material in turn, then the whole room. */
 import { site, emphasise } from '../lib/content';
-const layers = [
-  { cls: 'layer-floor', slug: 'wooden-flooring', name: 'Wooden flooring', bg: '/assets/materials/wooden-flooring.webp', tag: [12, 88] },
-  { cls: 'layer-brick', slug: 'brick-cladding', name: 'Brick cladding', bg: '/assets/walls/wall-plain-1200.webp', tag: [38, 10] },
-  { cls: 'layer-panels', slug: 'fluted-wall-panels', name: 'Fluted wall panels', bg: '/assets/materials/fluted-wall-panels-sm.webp', tag: [2, 10] },
-  { cls: 'layer-blinds', slug: 'blinds', name: 'Blinds', bg: '/assets/materials/blinds-sm.webp', tag: [76, 60] },
-  { cls: 'layer-curtains', slug: 'curtains-and-sheers', name: 'Curtains and sheers', bg: '/assets/materials/curtains-and-sheers-sm.webp', tag: [74, 6] },
-  { cls: 'layer-carpet', slug: 'wall-to-wall-carpets', name: 'Carpet', bg: '/assets/materials/wall-to-wall-carpets-sm.webp', tag: [42, 80] },
+const spots = [
+  { slug: 'wooden-flooring', name: 'Wooden flooring', x: 58, y: 94, rx: 70, ry: 22, tx: 66, ty: 93 },
+  { slug: 'wall-to-wall-carpets', name: 'Carpet', x: 48, y: 80, rx: 22, ry: 13, tx: 46, ty: 78 },
+  { slug: 'upholstery-fabric', name: 'Upholstery fabric', x: 74, y: 66, rx: 22, ry: 22, tx: 72, ty: 60 },
+  { slug: 'blinds', name: 'Blinds', x: 49, y: 20, rx: 20, ry: 10, tx: 50, ty: 18 },
 ];
 ---
-<section class="room section" data-room aria-labelledby="room-title">
-  <div class="wrap room-asm">
-    <div>
-      <p class="label label--brass">Room assembly</p>
-      <h2 id="room-title" class="t-3" data-reveal="lines" set:html={emphasise(site.home.roomTitle)} style="margin-block:1rem 2rem" />
-      <ol class="room-asm__list">
-        {layers.map((l) => <li data-layer-name><a href={`/collections/${l.slug}/`}>{l.name}</a></li>)}
-      </ol>
-    </div>
-    <div class="elevation" role="img" aria-label="A room elevation built from Home Decor materials: wooden floor, a brick accent wall, fluted panels, blinds, curtains and a carpet.">
-      <div class="elevation__layer layer-wall"></div>
-      {layers.map((l) => (
-        <div class:list={['elevation__layer', l.cls]} data-layer style={`background-image:url(${l.bg})`}>
-        </div>
-      ))}
-      <div class="elevation__layer layer-shade"></div>
-      {layers.map((l) => <span class="elevation__tag" data-tag style={`left:${l.tag[0]}%;top:${l.tag[1]}%`}>{l.name}</span>)}
-    </div>
+<section class="room room--gallery scene" data-room aria-labelledby="room-title">
+  <div class="scene__frame">
+    <picture>
+      <source srcset="/assets/photos/room-living-800.avif 800w, /assets/photos/room-living-1600.avif 1600w" type="image/avif" sizes="100vw" />
+      <img class="scene__img scene__img--bare" src="/assets/photos/room-living-1600.webp" alt="A living room with an oak floor, a round rug, a velvet sofa and blinds on the windows" width="1600" height="1067" loading="lazy" decoding="async" />
+    </picture>
+    <img class="scene__img scene__img--lit" data-lit src="/assets/photos/room-living-1600.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async" aria-hidden="true" />
+    {spots.map((s, i) => (
+      <a class="scene__tag" data-tag href={`/collections/${s.slug}/`} style={`left:${s.tx}%;top:${s.ty}%`} data-spot={JSON.stringify(s)} tabindex="-1">
+        <span class="scene__dot" aria-hidden="true"></span>{s.name}
+      </a>
+    ))}
+  </div>
+  <div class="scene__panel">
+    <p class="label label--brass">Room assembly</p>
+    <h2 id="room-title" class="t-3" set:html={emphasise(site.home.roomTitle)} />
+    <ol class="scene__list">
+      {spots.map((s) => <li data-layer-name><a href={`/collections/${s.slug}/`}>{s.name}</a></li>)}
+    </ol>
   </div>
 </section>

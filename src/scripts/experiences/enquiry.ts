@@ -8,9 +8,9 @@ export default function enquiry(form: HTMLElement) {
   const params = new URLSearchParams(location.search);
   const shades = params.get('shades');
   const material = params.get('material');
-  const shadesInput = el.querySelector<HTMLInputElement>('[name="shades"]')!;
+  const message = el.querySelector<HTMLTextAreaElement>('[name="message"]')!;
   const interest = el.querySelector<HTMLSelectElement>('[name="interest"]')!;
-  if (shades) { shadesInput.value = shades.replace(/,/g, ', '); interest.value = 'Brick Cladding'; }
+  if (shades) { message.value = `Shades: ${shades.replace(/,/g, ', ')}\n`; interest.value = 'Brick Cladding'; }
   if (material) { const o = [...interest.options].find((x) => x.dataset.slug === material); if (o) interest.value = o.value; }
   if (params.get('intent') === 'quote') el.querySelector<HTMLInputElement>('[name="intent"][value="quote"]')!.checked = true;
 
@@ -49,7 +49,7 @@ export default function enquiry(form: HTMLElement) {
     }
     const body = parsed.data;
     track('enquiry_submit', { intent: body.intent, material: body.interest });
-    if (body.shades) track('sample_request', { shades: body.shades });
+    if (shades) track('sample_request', { shades });
 
     if (!endpoint) {
       window.open(`${site.contact.whatsappHref}?text=${encodeURIComponent(enquiryText(body))}`, '_blank', 'noopener');
