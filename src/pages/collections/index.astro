@@ -20,7 +20,7 @@ const filters = [['all', 'All'], ...Object.entries(groups)] as [string, string][
           <li class="index-row" data-group={c.group} data-preview={c.group === 'brick' ? `${c.texture}.webp` : `${c.texture}-sm.webp`}>
             <a href={`/collections/${c.slug}/`} data-cursor="View">
               <span class="index-row__no">{plateNo(i).replace('Plate ', '')}</span>
-              <span class="index-row__name">{c.name}{c.flagship && <span class="label" style="color:var(--clay);margin-left:0.8rem;vertical-align:middle">New</span>}</span>
+              <span class="index-row__name">{c.name}</span>
               <span class="index-row__group label">{groups[c.group]}</span>
               <img class="index-row__thumb" src={c.group === 'brick' ? `${c.texture}.webp` : `${c.texture}-sm.webp`} alt="" width="160" height="210" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
             </a>

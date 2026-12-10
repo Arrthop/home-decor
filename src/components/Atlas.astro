@@ -14,7 +14,6 @@ import { categories, groups, site, emphasise, plateNo } from '../lib/content';
       {categories.map((c, i) => (
         <li>
           <a class="shelf-card" href={`/collections/${c.slug}/`} data-plate={c.slug} data-cursor="View" style={`--light:${180 + c.light}deg`}>
-            {c.flagship && <span class="shelf-card__badge">New</span>}
             <span class="shelf-card__img">
               <img src={c.group === 'brick' ? `${c.texture}.webp` : `${c.texture}-sm.webp`} alt="" loading="lazy" decoding="async" width="480" height="640" />
             </span>
