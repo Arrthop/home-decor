@@ -1,10 +1,8 @@
-/** Home hero: the light follows the cursor (or drifts), strips rise in, the headline reveals. */
-import { gsap, reduced, revealLines } from '../motion';
+/** Home hero: the light follows the cursor (or drifts), strips rise in; the headline is visible from the first paint. */
+import { reduced } from '../motion';
 
 export default function libraryHero(root: HTMLElement) {
   const fan = root.querySelector<HTMLElement>('.fan')!;
-  const title = root.querySelector<HTMLElement>('.lib-hero__title')!;
-  const tl = revealLines(title);
   let lx = 62, ly = 30, tx = lx, ty = ly, last = 0, raf = 0;
   const set = () => { root.style.setProperty('--lx', `${lx}%`); root.style.setProperty('--ly', `${ly}%`); };
   root.addEventListener('pointermove', (e) => {
@@ -33,6 +31,5 @@ export default function libraryHero(root: HTMLElement) {
     .observe(root.querySelector('.lib-hero__logo')!);
   document.addEventListener('hd:revealed', () => {
     fan.classList.add('is-in');
-    gsap.delayedCall(reduced ? 0 : 0.5, () => tl.play());
   }, { once: true });
 }

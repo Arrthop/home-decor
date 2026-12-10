@@ -30,7 +30,7 @@ export function runPreloader(): Promise<void> {
   };
   update();
   const all = Promise.all(items.map((p) => p.catch(() => undefined).then(() => { done++; update(); })));
-  const timeout = new Promise((r) => setTimeout(r, 7000));
+  const timeout = new Promise((r) => setTimeout(r, 2000));
   return Promise.race([all, timeout]).then(() => new Promise<void>((resolve) => {
     try { sessionStorage.setItem('hd-visited', '1'); } catch {}
     setTimeout(() => {
