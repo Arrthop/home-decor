@@ -29,7 +29,7 @@ export default function heroWall(root: HTMLElement) {
     hero.style.setProperty('--ly', `${y * 100}%`);
   });
 
-  // Headline 1 rises in after the preloader; headline 2 waits for the scroll.
+  // Headline 1 is on screen from the start; headline 2 waits for the scroll.
   const [first, second] = titles;
   const firstIn = revealLines(first);
   const secondIn = revealLines(second);
@@ -38,7 +38,7 @@ export default function heroWall(root: HTMLElement) {
     return;
   }
   gsap.set(second, { autoAlpha: 1 });
-  document.addEventListener('hd:revealed', () => firstIn.play(), { once: true });
+  firstIn.progress(1);
 
   let swapped = false;
   ScrollTrigger.create({

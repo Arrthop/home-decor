@@ -35,8 +35,8 @@ async function boot() {
   for (const { el, mod } of found) await (await mod).default(el);
   ScrollTrigger.sort();
   await document.fonts.ready;
-  await runPreloader();
   initReveals();
+  await runPreloader();
   document.dispatchEvent(new CustomEvent('hd:revealed'));
   ScrollTrigger.refresh();
 }

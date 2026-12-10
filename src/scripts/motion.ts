@@ -106,16 +106,21 @@ export function revealLines(el: HTMLElement, opts: { delay?: number; immediate?:
   return tl;
 }
 
+// Anything already on screen when the page opens is shown at once: no one should wait to read it.
+const onScreen = (el: Element) => el.getBoundingClientRect().top < innerHeight;
+
 export function initReveals(scope: ParentNode = document) {
   scope.querySelectorAll<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
-    if (el.closest('[data-reveal-manual]')) return;
+    if (el.closest('[data-reveal-manual]') || onScreen(el)) return;
     const tl = revealLines(el);
     if (reduced) return;
     ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => tl.play() });
   });
 
   if (reduced) return;
-  ScrollTrigger.batch(scope.querySelectorAll('[data-reveal="fade"]'), {
+  const fades = [...scope.querySelectorAll<HTMLElement>('[data-reveal="fade"]')];
+  gsap.set(fades.filter(onScreen), { opacity: 1, y: 0 });
+  ScrollTrigger.batch(fades.filter((el) => !onScreen(el)), {
     start: 'top 90%',
     once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.3, ease: EASE, stagger: 0.12 }),
