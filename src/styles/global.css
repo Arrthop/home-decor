@@ -63,7 +63,9 @@ h1, .t-5 { font-size: var(--step-5); }
 h2, .t-3 { font-size: var(--step-3); }
 h3, .t-2 { font-size: var(--step-2); line-height: 1.1; }
 .t-1 { font-size: var(--step-1); }
-.display em, h1 em, h2 em, h3 em, .serif em { font-style: italic; font-weight: 400; color: var(--accent); }
+/* Italic accent words are used sparingly: only where a heading carries .accent on its <em>. */
+.display em, h1 em, h2 em, h3 em, .serif em, p em { font-style: inherit; font-weight: inherit; color: inherit; }
+em.accent { font-style: italic !important; font-weight: 400; }
 .serif { font-family: var(--font-display); font-weight: 300; }
 .lede { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); color: var(--fg); }
 .body p + p { margin-top: 1em; }
@@ -240,7 +242,7 @@ html.arriving .shutter { transform: translateY(0); }
 .hero__content { position: absolute; inset: auto 0 0; padding: 0 var(--gutter) clamp(2rem, 6vh, 4.5rem); display: grid; gap: 1.6rem; }
 .hero__titles { position: relative; min-height: 2.1em; font-size: var(--step-5); }
 .hero__title { position: absolute; left: 0; bottom: 0; max-width: 14ch; font-size: inherit; }
-.hero__title em { color: var(--travertine); }
+.hero__title em.accent { color: var(--travertine); }
 .hero__meta { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
 .hero__sub { max-width: 30rem; font-size: var(--step-0); color: rgb(242 237 228 / 0.86); }
 .hero__cue { display: flex; align-items: center; gap: 1rem; font-size: var(--step--2); letter-spacing: 0.22em; text-transform: uppercase; color: rgb(242 237 228 / 0.8); }
@@ -580,7 +582,7 @@ html.arriving .shutter { transform: translateY(0); }
 .lib-hero__logo { width: clamp(220px, 30vw, 460px); height: auto; filter: drop-shadow(0 2px 12px rgb(14 26 22 / 0.6)); }
 .lib-hero__title { font-size: clamp(2.2rem, 4.6vw, 4.6rem); line-height: 1.04; max-width: 18ch; }
 .lib-hero__kicker { color: var(--aged-brass); }
-.lib-hero__title em { color: var(--travertine); }
+.lib-hero__title em.accent { color: var(--travertine); }
 .lib-hero__meta { display: grid; justify-items: center; gap: 1.4rem; }
 .lib-hero__meta .cta-row { justify-content: center; }
 .lib-hero__sub { max-width: 32rem; color: rgb(242 237 228 / 0.88); }
